@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <title>My School | Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+    <header>
+        <div class="leftpart">
+            <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
+            <div class="salutation">
+                <h2>Salut <span id="nameSpace"></span> ! 👋</h2>
+                <p>Prêt à apprendre quelque chose de nouveau aujourd'hui ?</p>
+            </div>
+        </div>
+        <h3 id="parcoursSpace"></h3>
+    </header>
+
+    <aside>
+        <div class="userInfo">
+            <div class="image">
+                <h1 id="nameInitialSpace"></h1>
+            </div>
+            <div class="infos">
+                <h2 id="nameSpace2"></h2>
+                <p id="classeSpace"></p>
+            </div>
+        </div>
+
+        <nav>
+            <p data-target="Dashboard"><i data-lucide="home"></i> Tableau de bord</p>
+            <p data-target="mescours"><i data-lucide="book-open"></i> Mes Cours</p>
+            <p data-target="quiz"><i data-lucide="trophy"></i> Quiz</p>
+            <p data-target="settings"><i data-lucide="settings"></i> Paramètres</p>
+            <p id="logout"><i data-lucide="log-out"></i> Se déconnecter</p>
+        </nav>
+    </aside>
+
+
+    <section id="Dashboard">
+        <div class="top">
+            <div class="item">
+                <div class="item_info">
+                    <h3>Cours téléchargés</h3>
+                    <h1 id="coursesCompleted"></h1>
+                </div>
+                <i class="fa-solid fa-check" style="color: green"></i>
+            </div>
+
+            <div class="item">
+                <div class="item_info">
+                    <h3>Quiz réussis</h3>
+                    <h1 id="quizzesPassed"></h1>
+                </div>
+                <i class="fa-solid fa-trophy" style="color: gold;"></i>
+            </div>
+
+            <div class="item">
+                <div class="item_info">
+                    <h3>Quiz echoués</h3>
+                    <h1 id="quizzesFailed"></h1>
+                </div>
+                <i class="fa-solid fa-thumbs-down" style="color: red; "></i>
+            </div>
+
+            <div class="item">
+                <div class="item_info">
+                    <h3>Exercices téléchargés</h3>
+                    <h1 id="ExercicesDownloaded"></h1>
+                </div>
+                <i class="fa-solid fa-clock" style="color: black;"></i>
+            </div>
+
+            <div class="item">
+                <div class="item_info">
+                    <h3>Moyenne générale</h3>
+                    <h1 id="average"></h1>
+                </div>
+                <i class="fa-solid fa-star" style="color: rgb(255, 181, 0);"></i>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="bottom_left_container">
+                <h1 class="title">Mes cours recemment ouverts</h1>
+                <div class="bottom_left_content" id="bottom_left_content">
+                    <!-- les cours recemment consulte safficheront ici -->
+                </div>
+            </div>
+
+            <div class="bottom_right_container">
+
+                <div class="bottom_right_middle_content">
+                    <h1 class="title">Notifications</h1>
+                    <div id="globalNotifs">
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+
+    <section id="mescours">
+        <h3 id="titre"></h3>
+
+        <div class="contenu">
+            <!-- Contenu Lycée -->
+            <div class="contenu-lycee">
+                <div class="D" id="secondA4">
+                    <h3>Seconde A4 </h3>
+                    <div class="grid" id="grid_lycee_section_secondeA4"></div>
+                </div>
+                <div class="D" id="premiereA4">
+                    <h3>Première A4 </h3>
+                    <div class="grid" id="grid_lycee_section_premiereA4"></div>
+                </div>
+                <div class="D" id="terminalA4">
+                    <h3>Terminal A4 </h3>
+                    <div class="grid" id="grid_lycee_section_terminalA4"></div>
+                </div>
+                <div class="D" id="secondC4">
+                    <h3>Seconde C4 </h3>
+                    <div class="grid" id="grid_lycee_section_secondeC4"></div>
+                </div>
+                <div class="D" id="premiereC4">
+                    <h3>Première C4 </h3>
+                    <div class="grid" id="grid_lycee_section_premiereC4"></div>
+                </div>
+                <div class="D" id="terminalC4">
+                    <h3>Terminal C4 </h3>
+                    <div class="grid" id="grid_lycee_section_terminalC4"></div>
+                </div>
+                <div class="D" id="secondD">
+                    <h3>Seconde D </h3>
+                    <div class="grid" id="grid_lycee_section_secondeD"></div>
+                </div>
+                <div class="D" id="premiereD">
+                    <h3>Première D </h3>
+                    <div class="grid" id="grid_lycee_section_premiereD"></div>
+                </div>
+                <div class="D" id="terminalD">
+                    <h3>Terminal D </h3>
+                    <div class="grid" id="grid_lycee_section_terminalD"></div>
+                </div>
+            </div>
+
+            <!-- Contenu Collège -->
+            <div class="contenu-college">
+                <div class="D" id="sixieme">
+                    <h3>Sixième </h3>
+                    <div class="grid" id="grid_college_section_sixieme"></div>
+                </div>
+                <div class="D" id="cinquieme">
+                    <h3>Cinquième </h3>
+                    <div class="grid" id="grid_college_section_cinquieme"></div>
+                </div>
+                <div class="D" id="quatrieme">
+                    <h3>Quatrième </h3>
+                    <div class="grid" id="grid_college_section_quatrieme"></div>
+                </div>
+                <div class="D" id="troisieme">
+                    <h3>Troisième </h3>
+                    <div class="grid" id="grid_college_section_troisieme"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="quiz">
+        <div class="quiz_title">
+            <h1>Quiz Interactifs</h1>
+            <p>Teste tes connaissances avec nos quiz amusants et interactifs. Choisis ta matière et relève le défi !</p>
+        </div>
+
+        <h3 class="tesquiz">Tes Quiz Récents <i class="fas fa-trash-alt" title="Vider" id="clearRecentQuiz"></i></h3>
+        <div class="recent_quiz" id="recentQuiz">
+
+        </div>
+
+        <h3 class="tesquiz">Quiz Disponibles</h3>
+
+        <div class="quiz-container" id="quiz-container">
+
+
+        </div>
+
+
+    </section>
+
+    <section id="settings">
+        <div class="settings_title">
+            <h1>Paramètres <i class="fa-solid fa-gear" title="voir les paramètres"></i></h1>
+            <p>Personnalise ton expérience d'apprentissage selon tes préférences</p>
+        </div>
+
+        <div class="settings_content">
+            <div class="settings_naviguation">
+                <div class="settings_nav">
+                    <p data-target="settings-profil"><i data-lucide="user-circle"></i> Profil</p>
+                    <p data-target="settings-notifications"><i data-lucide="bell"></i> Notifications</p>
+                    <p data-target="settings-preference"><i data-lucide="globe"></i> Préférences</p>
+                </div>
+            </div>
+
+            <div class="settings_items">
+                <div class="settings_item" id="settings-profil">
+                    <div class="top">
+                        <h2>Profil</h2>
+                        <p id="saveChange"><i class="fas fa-save"></i>Sauvegarder</p>
+                    </div>
+                    <div class="user">
+                        <div class="profilPic">
+                            <h2 id="initial"></h2>
+                        </div>
+                        <div class="userInfo">
+                            <h1 id="usernamespace"></h1>
+                            <p id="userparcoursspace"></p>
+                        </div>
+                    </div>
+                    <form>
+                        <div class="name">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" name="name" placeholder="Nom" required>
+                        </div>
+                        <div class="parcours">
+                            <label for="parcours">Parcours</label>
+                            <select id="parcours" name="parcours">
+                                <option value="lycee">Lycée</option>
+                                <option value="college">Collège</option>
+                            </select>
+                        </div>
+                        <div class="email">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="phone">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Téléphone" required>
+                        </div>
+                    </form>
+                    <div class="bio">
+                        <label for="bio">A propos de moi</label>
+                        <textarea id="bio" name="bio" placeholder="Bio" required></textarea>
+                    </div>
+                </div>
+
+
+                <div class="settings_item" id="settings-notifications">
+                    <h2>Notifications</h2>
+                    <div class="notif_fonctionnalities">
+                        <div class="fonctionnality">
+                            <div class="info">
+                                <h2>Notifications par email</h2>
+                                <p>Recevoir des notifications par email</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="fonctionnality">
+                            <div class="info">
+                                <h2>Notifications quiz</h2>
+                                <p>Recevoir des notifications pour les nouveaux quiz</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="fonctionnality">
+                            <div class="info">
+                                <h2>Notifications cours</h2>
+                                <p>Recevoir des notifications pour les nouveaux cours</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="fonctionnality">
+                            <div class="info">
+                                <h2>Rappels d'etude</h2>
+                                <p>Recevoir des notifications pour les rappels d'etude</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings_item" id="settings-preference">
+                    <h2>Préférences</h2>
+                    <div class="preference_items">
+                        <div class="language">
+                            <label for="langue">Langue</label>
+                            <select id="langue">
+                                <option value="fr">Français</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        <div class="theme">
+                            <label for="theme">Thème</label>
+                            <select id="theme">
+                                <option value="dark">Sombre</option>
+                                <option value="light">Clair</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <div id="loader">
+        <span class="spiner"></span>
+    </div>
+
+
+
+    <script type="module">
+        import {
+            getAuth,
+            signOut,
+            onAuthStateChanged,
+            updateProfile,
+            createUserWithEmailAndPassword,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            onSnapshot,
+            deleteDoc,
+            where,
+            query,
+            addDoc,
+            doc,
+            setDoc,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            document.getElementById("loader").style.display = "flex";
+            if (user) {
+                const docRef = doc(db, "users", user.uid);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    const name = data.name;
+                    const email = data.email;
+                    const phone = data.phone;
+                    const classe = data.classe;
+                    const parcours = data.parcours;
+                    const initial = name.charAt(0);
+
+                    document.getElementById("nameInitialSpace").innerText = initial;
+                    document.getElementById("nameSpace").innerText = name;
+                    document.getElementById("nameSpace2").innerText = name;
+                    document.getElementById("classeSpace").innerText = classe;
+                    document.getElementById("parcoursSpace").innerText = parcours;
+
+
+                    if (parcours === "college") {
+                        document.getElementById("titre").innerHTML = "téléchargez les cours et exercices dont vous avez besoin! , besoin d'exercices ?? clicker sur l'icones <i class=\"fa-solid fa-list\" title=\"voir les exercices\"></i>";
+                        document.querySelectorAll("#mescours .contenu .contenu-lycee D").forEach(sec => sec.style.display = "none");
+                    } else if (parcours === "lycee") {
+                        document.getElementById("titre").innerHTML = " téléchargez les cours et exercices dont vous avez besoin! , besoin d'exercices ?? clicker sur l'icones <i class=\"fa-solid fa-list\" title=\"voir les exercices\"></i>";
+                        document.querySelectorAll("#mescours .contenu .contenu-college D").forEach(sec => sec.style.display = "none");
+                    }
+
+                } else {
+                    console.log("No user document", user.uid);
+                }
+
+                AfficherStats();
+                AfficherRecentesCours();
+                document.getElementById("loader").style.display = "none";
+
+            } else {
+                window.location.replace("acceuil.html");
+            }
+
+        });
+
+
+        async function AfficherStats() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+
+                    const StatsDocRef = collection(db, "users", user.uid, "stats");
+                    onSnapshot(StatsDocRef, (snapshot) => {
+                        if (!snapshot.empty) {
+                            snapshot.forEach((doc) => {
+                                const statsData = doc.data();
+                                // Exemple si tu prends le premier document seulement
+                                document.getElementById("coursesCompleted").innerText = statsData.coursesConsulted;
+                                document.getElementById("quizzesPassed").innerText = statsData.quizzesPassed;
+                                document.getElementById("quizzesFailed").innerText = statsData.quizzesFailed;
+                                document.getElementById("ExercicesDownloaded").innerText = statsData.ExercicesDownloaded;
+                                document.getElementById("average").innerText = statsData.average;
+                            });
+                        } else {
+                            console.log("No stats document");
+                        }
+                    });
+                }
+            });
+
+        }
+        function AfficherRecentesCours() {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    const container = document.getElementById("bottom_left_content");
+
+                    const RecentCoursesDocRef = collection(db, "users", user.uid, "RecentCourses");
+
+                    // 🔥 écoute en temps réel
+                    onSnapshot(RecentCoursesDocRef, (snapshot) => {
+                        container.innerHTML = ""; // reset à chaque changement pour éviter les doublons
+
+                        if (!snapshot.empty) {
+                            snapshot.forEach((doc) => {
+                                const recentCoursesData = doc.data();
+                                container.innerHTML += `
+                            <div class="bottom_left_item">
+                                <div class="top">
+                                    <p class="icon">📚</p>
+                                    <p class="icon2">▶</p>
+                                </div>
+                                <h2>${recentCoursesData.name}</h2>
+                                <p>Il y a ${recentCoursesData.nbrchapitre} chapitres</p>
+                                <p class="btnContinuer" id="btnContinuer"> Continuer</p>
+                            </div>
+                        `;
+                                const btns = document.querySelectorAll(".btnContinuer");
+                                btns.forEach((btn, index) => {
+                                    btn.addEventListener("click", () => {
+                                        const data = snapshot.docs[index].data();
+                                        window.open(`${data.link}`, '_blank');
+                                    });
+                                });
+                            });
+                        } else {
+                            container.innerHTML = "<p>Vous n'avez consulté aucun cours</p>";
+                        }
+                    });
+                }
+            });
+        }
+        async function chargerQuizDisponibles() {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) return;
+
+                const quizList = document.getElementById("quiz-container");
+                quizList.innerHTML = "<p>Chargement...</p>";
+
+                try {
+                    // Récupérer la classe de l'utilisateur
+                    const userRef = doc(db, "users", user.uid);
+                    const userSnap = await getDoc(userRef);
+
+                    if (!userSnap.exists()) {
+                        quizList.innerHTML = "<p>Impossible de déterminer votre classe.</p>";
+                        return;
+                    }
+
+                    const userClasse = userSnap.data().classe;
+
+                    // Requête Firestore filtrée par la classe
+                    const quizCollection = collection(db, "quiz");
+                    const quizQuery = query(quizCollection, where("classe", "==", userClasse));
+
+                    // Écoute en temps réel
+                    onSnapshot(quizQuery, (querySnapshot) => {
+                        quizList.innerHTML = ""; // reset à chaque update
+
+                        if (querySnapshot.empty) {
+                            quizList.innerHTML = `<p>Aucun quiz disponible pour la classe <b>${userClasse}</b>.</p>`;
+                            return;
+                        }
+
+                        querySnapshot.forEach((docSnap) => {
+                            const quiz = docSnap.data();
+
+                            const div = document.createElement("div");
+                            div.classList.add("quiz-card");
+
+                            div.innerHTML = `
+                        <div class="quiz_card_content_top">
+                            <div class="icon">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <p class="difficulte">${quiz.difficulte}</p>
+                            </div>
+                            <h3>${quiz.titre}</h3>
+                            <p>${quiz.description}</p>
+                        </div>
+                        <div class="info">
+                            <span><i class="fa-solid fa-clock"></i> ${quiz.duree} min</span>
+                            <span><i class="fa-solid fa-question"></i> ${quiz.nombreQuestions} questions</span>
+                        </div>
+                    `;
+
+                            const btn = document.createElement("button");
+                            btn.innerHTML = `<i class="fa-solid fa-play"></i> Commencer le quiz`;
+
+                            btn.addEventListener("click", () => {
+                                const params = new URLSearchParams({
+                                    id: docSnap.id,
+                                    titre: quiz.titre,
+                                    difficulte: quiz.difficulte,
+                                    duree: quiz.duree,
+                                    nombreQuestions: quiz.nombreQuestions
+                                });
+                                window.location.href = `quizpage.html?${params.toString()}`;
+                            });
+
+                            div.appendChild(btn);
+                            quizList.appendChild(div);
+                        });
+                    }, (err) => {
+                        console.error("Erreur lors du chargement des quiz :", err);
+                        quizList.innerHTML = "<p>Erreur lors du chargement des quiz.</p>";
+                    });
+
+                } catch (error) {
+                    console.error("Erreur :", error);
+                    quizList.innerHTML = "<p>Erreur lors du chargement des données utilisateur.</p>";
+                }
+            });
+        }
+
+        function timeAgo(date) {
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+
+            const intervals = [
+                { label: 'an', seconds: 31536000 },
+                { label: 'mois', seconds: 2592000 },
+                { label: 'jour', seconds: 86400 },
+                { label: 'heure', seconds: 3600 },
+                { label: 'minute', seconds: 60 },
+                { label: 'seconde', seconds: 1 }
+            ];
+
+            for (const interval of intervals) {
+                const count = Math.floor(seconds / interval.seconds);
+                if (count > 0) {
+                    return `il y a ${count} ${interval.label}${count > 1 ? 's' : ''}`;
+                }
+            }
+            return "à l'instant";
+        }
+
+        function AfficherRecentesQuiz() {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    const container = document.getElementById("recentQuiz");
+                    const RecentQuizDocRef = collection(db, "users", user.uid, "RecentQuiz");
+
+                    // 🔥 écoute en temps réel
+                    onSnapshot(RecentQuizDocRef, (snapshot) => {
+                        container.innerHTML = ""; // reset à chaque changement
+
+                        if (!snapshot.empty) {
+                            snapshot.forEach((doc) => {
+                                const recentQuizData = doc.data();
+                                const date = recentQuizData.date.toDate(); // conversion Firestore -> JS Date
+                                const tempsPasse = timeAgo(date);
+
+                                container.innerHTML += `
+                            <div class="recent_quiz_item">
+                                <i class="fa-solid fa-check" style="color: green;font-size: 2rem;"></i>
+                                <div class="info">
+                                    <h4>${recentQuizData.titre}</h4>
+                                    <p>${tempsPasse}</p>
+                                </div>
+                                <div class="score">
+                                    <h4>${recentQuizData.score}/${recentQuizData.nbrQuestions}</h4>
+                                    <p>${recentQuizData.pourcentage}%</p>
+                                </div>
+                            </div>
+                        `;
+                            });
+                        } else {
+                            container.innerHTML = "<p>Vous n'avez pas encore fait de quiz</p>";
+                        }
+                    });
+                }
+            });
+        }
+        function clearRecentQuiz() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const RecentQuizDocRef = collection(db, "users", user.uid, "RecentQuiz");
+                    if (confirm("Voulez-vous vraiment vider la liste des quiz récents ?")) {
+                        try {
+                            const recentsquizdocs = await getDocs(RecentQuizDocRef);
+                            const deletedocpromise = recentsquizdocs.docs.map(docsnap => deleteDoc(doc(db, "users", user.uid, "RecentQuiz", docsnap.id)));
+                            await Promise.all(deletedocpromise);
+                            console.log("Tous les quiz recents ont été supprimés");
+                            alert("Tous les quiz recents ont été supprimés");
+                        } catch (error) {
+                            console.error("Erreur lors de la suppression des quiz récents :", error);
+                        }
+                    }
+                }
+            });
+        }
+        
+        document.getElementById("clearRecentQuiz").addEventListener("click", clearRecentQuiz);
+        function AfficherGlobalNotifs() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const container = document.getElementById("globalNotifs");
+                    const userRef = doc(db, "users", user.uid);
+                    const userSnap = await getDoc(userRef);
+                    const GlobalNotifsDocRef = collection(db, "GlobalNotifs");
+                    const userClasse = userSnap.data().classe;
+
+                    const notifQuery = query(GlobalNotifsDocRef, where("classe", "==", userClasse));
+                    // 🔥 écoute en temps réel
+                    onSnapshot(notifQuery, (snapshot) => {
+                        container.innerHTML = ""; // reset à chaque changement
+
+                        if (!snapshot.empty) {
+                            snapshot.forEach((doc) => {
+                                const notifData = doc.data();
+                                const date = notifData.date.toDate(); // conversion Firestore -> JS Date
+                                const tempsPasse = timeAgo(date);
+
+                                container.innerHTML += `
+                            <div class="item">
+                                <h4>${notifData.text}</h4>
+                                <p>${tempsPasse}</p>
+                            </div>
+                        `;
+                            });
+                        } else {
+                            container.innerHTML = "<p>Vous n'avez pas de notifications</p>";
+                        }
+                    });
+                }
+            });
+
+        }
+
+
+        AfficherStats();
+        AfficherRecentesCours();
+        AfficherRecentesQuiz();
+        AfficherGlobalNotifs();
+        chargerQuizDisponibles();
+        async function ajouterDonneesAuto(colName, data) {
+            try {
+                const docRef = await addDoc(collection(db, colName), data);
+                console.log("Document ajouté avec ID :", docRef.id);
+            } catch (e) {
+                console.error("Erreur lors de l'ajout :", e);
+            }
+        }
+
+
+        const navItems = document.querySelectorAll("nav p");
+        const sections = document.querySelectorAll("section");
+
+        navItems.forEach(item => {
+            item.addEventListener("click", () => {
+                // Retirer l'état actif de tous les boutons
+                navItems.forEach(i => i.classList.remove("active"));
+                // Masquer toutes les sections
+                sections.forEach(sec => sec.style.display = "none");
+
+                // Ajouter l'état actif sur le bouton cliqué
+                item.classList.add("active");
+                // Afficher la section correspondante
+                const targetId = item.getAttribute("data-target");
+                document.getElementById(targetId).style.display = "block";
+            });
+        });
+
+        const navSettingsItems = document.querySelectorAll(".settings_nav p");
+        const settingsSections = document.querySelectorAll(".settings_item");
+
+        navSettingsItems.forEach(item => {
+            item.addEventListener("click", () => {
+                // Retirer l'état actif de tous les boutons
+                navSettingsItems.forEach(i => i.classList.remove("active"));
+                // Masquer toutes les sections
+                settingsSections.forEach(sec => sec.style.display = "none");
+
+                // Ajouter l'état actif sur le bouton cliqué
+                item.classList.add("active");
+                // Afficher la section correspondante
+                const targetId = item.getAttribute("data-target");
+                document.getElementById(targetId).style.display = "block";
+            });
+        });
+
+        // 👉 Optionnel : afficher le Dashboard par défaut
+        document.querySelector('nav p[data-target="Dashboard"]').click();
+        document.querySelector('.settings_nav p[data-target="settings-profil"]').click();
+
+        document.getElementById("logout").addEventListener("click", () => {
+            if (confirm("Voulez-vous vous déconnecter ?")) {
+                signOut(auth)
+                    .then(() => {
+                        window.location.href = "acceuil.html";
+                    })
+                    .catch((error) => {
+                        console.error("Erreur lors de la déconnexion :", error);
+                    });
+            }
+        });
+
+        const usernamespace = document.getElementById("usernamespace");
+        const userparcoursspace = document.getElementById("userparcoursspace");
+        const initialspace = document.getElementById("initial");
+        const nameinput = document.getElementById("name");
+        const parcoursinput = document.getElementById("parcours");
+        const emailinput = document.getElementById("email");
+        const phoneinput = document.getElementById("phone");
+        const saveChange = document.getElementById("saveChange");
+        const bioinput = document.getElementById("bio");
+        // écouter l'état utilisateur
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const docRef = doc(db, "users", user.uid);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+
+                    // afficher les infos
+                    usernamespace.innerText = data.name;
+                    nameinput.value = data.name;
+                    parcoursinput.value = data.parcours;
+                    emailinput.value = data.email;
+                    phoneinput.value = data.phone;
+                    userparcoursspace.innerText = data.parcours;
+                    bioinput.value = data.bio || "";
+                    initialspace.innerText = data.name.charAt(0).toUpperCase();
+
+                    // écouter le clic sur "sauvegarder"
+                    saveChange.addEventListener("click", async () => {
+                        try {
+                            await updateDoc(docRef, {
+                                name: nameinput.value,
+                                parcours: parcoursinput.value,
+                                email: emailinput.value,
+                                phone: phoneinput.value,
+                                bio: bioinput.value,
+                            });
+
+                            // mettre à jour l'affichage en direct
+                            usernamespace.innerText = nameinput.value;
+                            userparcoursspace.innerText = parcoursinput.value;
+                            initialspace.innerText = nameinput.value.charAt(0).toUpperCase();
+
+                            alert("✅ Modifications sauvegardées !");
+                        } catch (error) {
+                            console.error("Erreur lors de la sauvegarde :", error);
+                            alert("❌ Une erreur est survenue");
+                        }
+                    });
+                }
+            }
+        });
+
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+    <script type="module" src="courses.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        window.history.pushState(null, "", window.location.href);
+        window.addEventListener("popstate", function () {
+            window.history.pushState(null, "", window.location.href);
+        });
+    </script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

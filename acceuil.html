@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="acceuil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <title>My School | Acceuil</title>
+</head>
+
+<body>
+    <header>
+        <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
+        <nav>
+            <p class="connexion">Connexion</p>
+            <p class="inscription">S'inscrire</p>
+        </nav>
+    </header>
+
+    <div class="connection_container">
+        <div class="connection_popup">
+            <h1>Connexion rapide <i class="fa-solid fa-xmark" id="closeConnexionPopup"></i></h1>
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email :</label>
+            <input type="email" id="email-connexion" name="email-connexion" placeholder="Email">
+            <p id="ConnectionemailError" class="error"></p>
+            <label for="password"><i class="fa-solid fa-key"></i> Mot de passe :</label>
+            <input type="password" id="password-connexion" name="password-connexion" placeholder="Mot de passe">
+            <p id="ConnectionpasswordError" class="error"></p>
+
+            <a href="#" id="pwdforget" style="margin-bottom: 10px;">Mot de passe oublié ?</a>
+            <button id="btnConnexion"><span class="loader" id="connexionLoader"></span>Acceder a mon espace</button>
+        </div>
+    </div>
+
+    <div class="inscription_container">
+        <div class="inscription_popup">
+            <h1>Inscription rapide <i class="fa-solid fa-xmark" id="closeInscriptionPopup"></i></h1>
+
+            <label for="nom"><i class="fa-solid fa-user"></i> Nom :</label>
+            <input type="text" id="nom" name="nom" placeholder="Nom">
+            <p id="nomError" class="error"></p>
+
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email :</label>
+            <input type="email" id="email" name="email" placeholder="Email">
+            <p id="emailError" class="error"></p>
+
+            <label for="phonenumber"><i class="fa-solid fa-phone"></i> Numéro de téléphone :</label>
+            <input type="tel" id="phonenumber" name="phonenumber" placeholder="Numéro de téléphone">
+            <p id="phonenumberError" class="error"></p>
+
+            <label for="password"><i class="fa-solid fa-key"></i> Mot de passe :</label>
+            <input type="password" id="password" name="password" placeholder="Mot de passe">
+            <p id="passwordError" class="error"></p>
+
+            <label for="parcours" class="label-parcours"><i class="fa-solid fa-book-open"></i> choisissez un parcours
+                :</label>
+            <select id="parcours" name="parcours" class="select-parcours">
+                <option value="">-- Sélectionnez --</option>
+                <option value="college">Collège</option>
+                <option value="lycee">Lycée</option>
+            </select>
+            <p id="parcoursError" class="error"></p>
+
+            <label for="classe" class="label-classe"><i class="fa-solid fa-book"></i> choisissez votre classe
+                :</label>
+            <select id="classe" name="classe" class="select-classe">
+                <option value="">-- Sélectionnez --</option>
+                <option value="sixieme">Sixième</option>
+                <option value="cinquieme">Cinquième</option>
+                <option value="quatrieme">Quatrième</option>
+                <option value="troisieme">Troisième</option>
+                <option value="secondeA4">Seconde A4</option>
+                <option value="secondeCD">Seconde CD</option>
+                <option value="premiereA4">Première A4</option>
+                <option value="premiereC4">Première C4</option>
+                <option value="premiereD">Première D</option>
+                <option value="terminalA4">Terminale A4</option>
+                <option value="terminalC4">Terminale C4</option>
+                <option value="terminalD">Terminale D</option>
+            </select>
+            <p id="classeError" class="error"></p>
+
+
+            <button id="btnInscription"><span class="loader" id="inscriptionLoader"></span> Créer mon compte</button>
+
+        </div>
+    </div>
+
+    <section class="acceuil">
+        <main>
+            <div class="hero">
+                <h1>Apprends</h1>
+                <p> avec Plaisir !</p>
+            </div>
+
+            <p class="hero-text">
+                Découvre une nouvelle façon d'apprendre avec de cours interactifs , des quiz amusants et un suivi
+                personnalisé. Rejoins plus de 10 000 élèves progressent chaque jour ! 🚀
+            </p>
+
+            <div class="main-button">
+                <a id="openConnexion" class="btn-gradient">
+                    Commencer gratuitement <span>➔</span>
+                </a>
+                <a href="#" class="btn-link">
+                    <span>▶</span> Voir la démo
+                </a>
+            </div>
+
+        </main>
+
+        <div class="main-info">
+            <div class="items">
+                <div class="item">
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>10k+</h3>
+                    <p>Élèves actifs</p>
+                </div>
+
+                <div class="item">
+                    <div class="icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>500+</h3>
+                    <p>Cours disponibles</p>
+                </div>
+
+                <div class="item">
+                    <div class="icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>95%</h3>
+                    <p>Taux de réussite</p>
+                </div>
+
+                <div class="item">
+                    <div class="icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>4.8/5</h3>
+                    <p>Note moyenne</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about">
+        <div class="title">
+            <h1>Pourquoi choisir <span>My School</span> ?</h1>
+            <p>Du collège au lycée, retrouve tous tes cours préférés dans un environnement ludique et motivant.</p>
+        </div>
+
+        <div class="features">
+            <div class="card">
+                <div class="icon">
+                    <span>🎯</span>
+                </div>
+                <h3>Apprentissage Personnalisé</h3>
+                <p>Des parcours adaptés à ton niveau et à tes objectifs pour progresser à ton rythme.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span>⭐</span>
+                </div>
+                <h3>Contenus Interactifs</h3>
+                <p>Des cours dynamiques avec vidéos, animations et exercices pratiques pour mieux retenir.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <span>⏰</span>
+                </div>
+                <h3>Suivi en Temps Réel</h3>
+                <p>Visualise tes progrès et tes points forts pour rester motivé dans ton apprentissage.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="cours">
+        <div class="title">
+            <h1>Les <span>Matières</span> les plus consultées</h1>
+            <p>Du collège au lycée, retrouve tous tes cours préférés dans un environnement ludique et motivant.</p>
+        </div>
+
+        <div class="features">
+            <div class="card-course" id="math">
+                <div class="icon-course">
+                    <span>📊</span>
+                </div>
+                <h3>Mathématiques</h3>
+                <p>3.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="science">
+                <div class="icon-course">
+                    <span>🔬</span>
+                </div>
+                <h3>Sciences Physiques</h3>
+                <p>5.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="francais">
+                <div class="icon-course">
+                    <span>📚</span>
+                </div>
+                <h3>Français</h3>
+                <p>9.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="hg">
+                <div class="icon-course">
+                    <span>🌍</span>
+                </div>
+                <h3>Histoire & Géographie</h3>
+                <p>4.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="anglais">
+                <div class="icon-course">
+                    <span>📖</span>
+                </div>
+                <h3>Anglais</h3>
+                <p>2.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="ecm">
+                <div class="icon-course">
+                    <span>🏙️</span>
+                </div>
+                <h3>ECM</h3>
+                <p>2.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+
+            <div class="card-course" id="svt">
+                <div class="icon-course">
+                    <span>🧬</span>
+                </div>
+                <h3>SVT</h3>
+                <p>6.5+ élèves l'ont consulté</p>
+                <p style="cursor: pointer;" class="openConn">Découvrir <i class="fa-solid fa-chevron-right"></i></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="rady">
+        <div class="title">
+            <h1>Prêts à booster tes notes ? 🎯</h1>
+            <p>Du collège au lycée, retrouve tous tes cours préférés dans un environnement ludique et motivant.</p>
+        </div>
+
+        <p class="start">Commencer maintenant - c'est le bon moment !</p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3><i class="fa-solid fa-graduation-cap"></i> My School</h3>
+                <p>La plateforme d'apprentissage nouvelle génération pour les collégiens et lycéens.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quelques Matières</h4>
+                <ul>
+                    <li><a>Mathématiques</a></li>
+                    <li><a>Sciences</a></li>
+                    <li><a>Français</a></li>
+                    <li><a>Histoire-Géographie</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Communauté</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 My School. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+
+
+    <script type="module">
+        import {
+            getAuth,
+            signOut,
+            onAuthStateChanged,
+            updateProfile,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            addDoc,
+            doc,
+            setDoc,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        document
+            .getElementById("btnInscription")
+            .addEventListener("click", async () => {
+                console.log("click inscription debut");
+                const nameError = document.getElementById("nomError");
+                const emailError = document.getElementById("emailError");
+                const phoneError = document.getElementById("phonenumberError");
+                const passwordError = document.getElementById("passwordError");
+                const parcoursError = document.getElementById("parcoursError");
+                const classeError = document.getElementById("classeError");
+                const name = document.getElementById("nom").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value;
+                const phonenumber = document
+                    .getElementById("phonenumber")
+                    .value.trim();
+                const parcours = document.getElementById("parcours").value.trim();
+                const classe = document.getElementById("classe").value.trim();
+                // Vérifie si tous les champs sont vides
+                if (!name && !email && !password && !phonenumber && !parcours && !classe) {
+                    alert("Veuillez remplir tous les champs");
+                    return;
+                }
+
+                // Vérification du nom
+                if (!name) {
+                    nameError.style.display = "block";
+                    nameError.innerHTML = "Veuillez entrer votre nom";
+                    return;
+                }
+                if (!email) {
+                    emailError.style.display = "block";
+                    emailError.innerHTML = "Veuillez entrer votre email";
+                    return;
+                }
+                // Vérification de l'email
+                if (!email.includes("@gmail")) {
+                    emailError.style.display = "block";
+                    emailError.innerHTML = "Veuillez entrer une adresse email valide";
+                    return;
+                }
+
+                // Vérification du mot de passe
+                if (!password) {
+                    passwordError.style.display = "block";
+                    passwordError.innerHTML = "Veuillez entrer votre mot de passe";
+                    return;
+                }
+
+                // Vérification du numéro de téléphone
+                if (!phonenumber) {
+                    phoneError.style.display = "block";
+                    phoneError.innerHTML = "Veuillez entrer votre numéro de téléphone";
+                    return;
+                }
+
+                // Vérification du parcours
+                if (!parcours) {
+                    parcoursError.style.display = "block";
+                    parcoursError.innerHTML = "Veuillez choisir un parcours";
+                    return;
+                }
+
+                if (!classe) {
+                    classeError.style.display = "block";
+                    classeError.innerHTML = "Veuillez choisir une classe";
+                    return;
+                }
+
+                try {
+                    document.getElementById("inscriptionLoader").style.display = "flex";
+                    // Crée l'utilisateur avec email + password
+                    const userCredential = await createUserWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+                    const user = userCredential.user;
+                    // Met à jour le displayName
+                    await setDoc(doc(db, "users", user.uid), {
+                        name: name || "",
+                        email: email || "",
+                        phone: phonenumber || "",
+                        parcours: parcours || "",
+                        classe: classe || "",
+                        dateInscription: new Date(),
+                    });
+
+                    await addDoc(collection(db, "users", user.uid, "stats"), {
+                        coursesConsulted: 0,
+                        quizzesPassed: 0,
+                        quizzesFailed: 0,
+                        ExercicesDownloaded: 0,
+                        average: 0,
+                    });
+
+                    // Ajoute les données à la base de données
+                    document.getElementById("inscriptionLoader").style.display = "none";
+                    alert("Compte créé avec succès , bienvenue sur My School !");
+                    console.log("Compte créé avec succès , bienvenue sur My School !", user.uid);
+                    location.replace("HomePage.html");
+                } catch (error) {
+                    console.log("Erreur de création de compte : " + error.message);
+                }
+            });
+
+
+        document.getElementById("pwdforget").addEventListener("click", () => {
+            const email = prompt("Veuillez entrer votre adresse email :");
+
+            if (!email) {
+                alert("Adresse email non fournie.");
+                return;
+            }
+
+            sendPasswordResetEmail(auth, email)
+                .then(() => {
+                    alert("Un email de réinitialisation a été envoyé à " + email);
+                })
+                .catch((error) => {
+                    console.error("Erreur lors de l'envoi de l'email :", error.message);
+                    alert("Erreur : " + error.message);
+                });
+        });
+
+
+        document.getElementById("btnConnexion").addEventListener("click", async () => {
+            const email = document.getElementById("email-connexion").value;
+            const password = document.getElementById("password-connexion").value;
+            const emailError = document.getElementById("ConnectionemailError");
+            const passwordError = document.getElementById("ConnectionpasswordError");
+            if (!email && !password) {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+            if (!email.includes("@gmail")) {
+                emailError.style.display = "block";
+                emailError.innerHTML = "Veuillez entrer une adresse email valide";
+                return;
+            }
+            document.getElementById("connexionLoader").style.display = "flex";
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    console.log("Connecté :", userCredential.user);
+
+                    location.replace("HomePage.html");
+                })
+                .catch((error) => {
+                    console.log("Erreur de connexion : " + error.message);
+                });
+
+            document.getElementById("connexionLoader").style.display = "none";
+        });
+
+    </script>
+
+
+    <script>
+
+        document.querySelector("#closeConnexionPopup").addEventListener("click", () => {
+            document.querySelector(".connection_container").classList.remove("active");
+        });
+        document.querySelector("#closeInscriptionPopup").addEventListener("click", () => {
+            document.querySelector(".inscription_container").classList.remove("active");
+        });
+
+        document.querySelector(".connexion").addEventListener("click", () => {
+            document.querySelector(".connection_container").classList.add("active");
+        });
+        document.querySelector(".start").addEventListener("click", () => {
+            document.querySelector(".connection_container").classList.add("active");
+        });
+        document.getElementById("openConnexion").addEventListener("click", () => {
+            document.querySelector(".connection_container").classList.add("active");
+        });
+
+        document.querySelectorAll(".openConn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelector(".connection_container").classList.add("active");
+            });
+        });
+
+        document.querySelector(".inscription").addEventListener("click", () => {
+            document.querySelector(".inscription_container").classList.add("active");
+        });
+    </script>
+</body>
+
+</html>

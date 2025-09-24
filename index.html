@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My School</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+</head>
+
+<body>
+
+    <section class="contenu" id="contenu">
+        <main>
+            <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
+            <div class="progress">
+                <div class="progress_bar"></div>
+            </div>
+            <p>My School est un site d'apprentissage en ligne avec Quiz , cours en PDF et pleins d'autres
+                fonctionnalités.</p>
+        </main>
+    </section>
+
+
+    <script type="module">
+        import {
+            getAuth,
+            onAuthStateChanged,
+            updateProfile,
+            createUserWithEmailAndPassword,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            addDoc,
+            doc,
+            setDoc,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const progressBar = document.querySelector('.progress_bar');
+        let width = 0;
+        const duration = 5; // secondes
+        const intervalTime = 100; // ms
+        const step = 100 / (duration * 1000 / intervalTime);
+
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        console.log("user exists", user.uid);
+                        location.replace("HomePage.html");
+                    } else {
+                        location.replace("acceuil.html");
+                    }
+                });
+            } else {
+                width += step;
+                progressBar.style.width = width + "%";
+            }
+        }, intervalTime);
+
+    </script>
+
+</body>
+
+</html>

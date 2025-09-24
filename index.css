@@ -1,0 +1,213 @@
+body {
+    background-color: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to right, #3b83f625, #9233ea1a);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    color: rgb(2, 2, 29);
+    font-family: sans-serif;
+
+    & i {
+        font-size: 16rem;
+        color: #0358c0;
+    }
+}
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    width: 50%;
+    margin-top: 2rem;
+    height: 20px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #60a5fa, #c084fc);
+    overflow: hidden;
+    /* évite que la barre déborde */
+}
+
+.progress_bar {
+    width: 0;
+    /* départ à 0 */
+    height: 100%;
+    background-color: rgb(6, 6, 76);
+    border-radius: 10px;
+}
+
+
+/* Media queries spécifiques */
+@media (max-width: 768px) {
+
+    section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(to right, #3b83f625, #9233ea1a);
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0;
+        padding: 0;
+        color: rgb(2, 2, 29);
+        font-family: sans-serif;
+
+        & i {
+            font-size: 12rem;
+            color: #0358c0;
+        }
+    }
+
+    .progress {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        width: 90%;
+        margin-top: 2rem;
+        height: 20px;
+        border-radius: 10px;
+        background: linear-gradient(to right, #60a5fa, #c084fc);
+        overflow: hidden;
+        /* évite que la barre déborde */
+    }
+
+    .progress_bar {
+        width: 0;
+        /* départ à 0 */
+        height: 100%;
+        background-color: rgb(6, 6, 76);
+        border-radius: 10px;
+    }
+
+
+}
+
+/* Media queries spécifiques */
+
+/* 📱 Smartphones en mode portrait */
+@media (max-width: 480px) {
+    section {
+        padding: 1rem;
+        height: 100vh;
+    }
+
+    .quiz_container {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .quiz .question h2 {
+        font-size: 1rem;
+    }
+
+    .option-btn {
+        font-size: 0.9rem;
+        padding: 0.6rem;
+    }
+
+    .naviguation button {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .progress {
+        width: 100%;
+    }
+}
+
+/* 📲 Tablettes */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .quiz_container {
+        max-width: 90%;
+        padding: 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .quiz .question h2 {
+        font-size: 1.1rem;
+    }
+
+    .option-btn {
+        font-size: 1rem;
+        padding: 0.7rem;
+    }
+
+    .naviguation button {
+        font-size: 1rem;
+        padding: 0.7rem 1.5rem;
+    }
+}
+
+/* 💻 Grand écran (Desktop) */
+@media (min-width: 1024px) {
+    .quiz_container {
+        max-width: 800px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .quiz .question h2 {
+        font-size: 1.3rem;
+    }
+
+    .option-btn {
+        font-size: 1.1rem;
+    }
+
+    .naviguation button {
+        font-size: 1.1rem;
+        padding: 0.8rem 2rem;
+    }
+}
