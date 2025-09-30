@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    <canvas id="bgCanvas"></canvas>
 
     <section class="contenu" id="contenu">
         <main>
@@ -82,6 +83,62 @@
             }
         }, intervalTime);
 
+    </script>
+
+
+
+    <script>
+        const canvas = document.getElementById("bgCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Beaucoup de symboles (Maths, Chimie, Histoire-Géo)
+        const symbols = [
+            // Maths
+            "∑", "π", "√", "Δ", "∞", "≈", "≠", "≤", "≥", "∫", "∂", "θ", "λ", "Ω", "µ", "±", "∇", "≡",
+            // Chimie
+            "H₂O", "NaCl", "C₆H₁₂O₆", "CO₂", "O₂", "N₂", "Fe", "Au", "Ag", "Cu", "Pb", "Hg", "Zn", "K⁺", "Cl⁻", "SO₄²⁻",
+            // Histoire - Géographie
+            "🌍", "🌎", "🌏", "🗺️", "🏛️", "⚖️", "📜", "🏺", "🏰", "⛩️", "✒️", "⛵", "🛡️", "⚔️", "⏳", "🪙", "📚"
+        ];
+
+        let particles = [];
+        for (let i = 0; i < 180; i++) {  // augmente le nombre si tu veux plus d’éléments
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                dx: (Math.random() - 0.5) * 1.5,
+                dy: (Math.random() - 0.5) * 1.5,
+                size: Math.random() * 22 + 14
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.font = `${p.size}px Arial`;
+                ctx.fillStyle = "rgba(147, 51, 234, 0.8)"; // violet translucide
+                ctx.fillText(p.symbol, p.x, p.y);
+
+                // mouvement
+                p.x += p.dx;
+                p.y += p.dy;
+
+                // rebonds
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
     </script>
 
 </body>

@@ -17,6 +17,7 @@
 <body>
     <header>
         <div class="leftpart">
+            <i class="fas fa-bars" id="menu"></i>
             <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
             <div class="salutation">
                 <h2>Salut <span id="nameSpace"></span> ! 👋</h2>
@@ -26,7 +27,7 @@
         <h3 id="parcoursSpace"></h3>
     </header>
 
-    <aside>
+    <aside id="aside">
         <div class="userInfo">
             <div class="image">
                 <h1 id="nameInitialSpace"></h1>
@@ -44,6 +45,7 @@
             <p data-target="settings"><i data-lucide="settings"></i> Paramètres</p>
             <p id="logout"><i data-lucide="log-out"></i> Se déconnecter</p>
         </nav>
+        <p class="subcontainer" id="subscriptionSpace"></i></p>
     </aside>
 
 
@@ -113,14 +115,17 @@
     </section>
 
     <section id="mescours">
-        <h3 id="titre"></h3>
+        <h3 id="titre">
+            téléchargez les cours et exercices dont vous avez besoin! , besoin d'exercices ?? clicker sur l'icones <i
+                class="fa-solid fa-list" title="voir les exercices"></i>
+        </h3>
 
         <div class="contenu">
             <!-- Contenu Lycée -->
             <div class="contenu-lycee">
                 <div class="D" id="secondA4">
                     <h3>Seconde A4 </h3>
-                    <div class="grid" id="grid_lycee_section_secondeA4"></div>
+                    <div class="grid" id="grid_lycee_section_secondA4"></div>
                 </div>
                 <div class="D" id="premiereA4">
                     <h3>Première A4 </h3>
@@ -228,6 +233,7 @@
                         <div class="userInfo">
                             <h1 id="usernamespace"></h1>
                             <p id="userparcoursspace"></p>
+                            <p id="userSubscriptionSpace"></p>
                         </div>
                     </div>
                     <form>
@@ -384,6 +390,7 @@
                     const phone = data.phone;
                     const classe = data.classe;
                     const parcours = data.parcours;
+                    const souscription = data.souscription;
                     const initial = name.charAt(0);
 
                     document.getElementById("nameInitialSpace").innerText = initial;
@@ -391,15 +398,8 @@
                     document.getElementById("nameSpace2").innerText = name;
                     document.getElementById("classeSpace").innerText = classe;
                     document.getElementById("parcoursSpace").innerText = parcours;
+                    document.getElementById("subscriptionSpace").innerText = souscription;
 
-
-                    if (parcours === "college") {
-                        document.getElementById("titre").innerHTML = "téléchargez les cours et exercices dont vous avez besoin! , besoin d'exercices ?? clicker sur l'icones <i class=\"fa-solid fa-list\" title=\"voir les exercices\"></i>";
-                        document.querySelectorAll("#mescours .contenu .contenu-lycee D").forEach(sec => sec.style.display = "none");
-                    } else if (parcours === "lycee") {
-                        document.getElementById("titre").innerHTML = " téléchargez les cours et exercices dont vous avez besoin! , besoin d'exercices ?? clicker sur l'icones <i class=\"fa-solid fa-list\" title=\"voir les exercices\"></i>";
-                        document.querySelectorAll("#mescours .contenu .contenu-college D").forEach(sec => sec.style.display = "none");
-                    }
 
                 } else {
                     console.log("No user document", user.uid);
@@ -482,83 +482,98 @@
         }
         async function chargerQuizDisponibles() {
             onAuthStateChanged(auth, async (user) => {
-                if (!user) return;
-
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+                const userSubscription = userSnap.data().souscription;
                 const quizList = document.getElementById("quiz-container");
                 quizList.innerHTML = "<p>Chargement...</p>";
+                if (!user) return;
+                if (userSubscription === "Forfait Gratuit" || userSubscription === "Forfait Standard" || userSubscription === "Forfait Premium") {
+                    try {
+                        // Récupérer la classe de l'utilisateur
+                        const userRef = doc(db, "users", user.uid);
+                        const userSnap = await getDoc(userRef);
 
-                try {
-                    // Récupérer la classe de l'utilisateur
-                    const userRef = doc(db, "users", user.uid);
-                    const userSnap = await getDoc(userRef);
-
-                    if (!userSnap.exists()) {
-                        quizList.innerHTML = "<p>Impossible de déterminer votre classe.</p>";
-                        return;
-                    }
-
-                    const userClasse = userSnap.data().classe;
-
-                    // Requête Firestore filtrée par la classe
-                    const quizCollection = collection(db, "quiz");
-                    const quizQuery = query(quizCollection, where("classe", "==", userClasse));
-
-                    // Écoute en temps réel
-                    onSnapshot(quizQuery, (querySnapshot) => {
-                        quizList.innerHTML = ""; // reset à chaque update
-
-                        if (querySnapshot.empty) {
-                            quizList.innerHTML = `<p>Aucun quiz disponible pour la classe <b>${userClasse}</b>.</p>`;
+                        if (!userSnap.exists()) {
+                            quizList.innerHTML = "<p>Impossible de déterminer votre classe.</p>";
                             return;
                         }
 
-                        querySnapshot.forEach((docSnap) => {
-                            const quiz = docSnap.data();
+                        const userClasse = userSnap.data().classe;
 
-                            const div = document.createElement("div");
-                            div.classList.add("quiz-card");
+                        // Requête Firestore filtrée par la classe
+                        const quizCollection = collection(db, "quiz");
+                        const quizQuery = query(quizCollection, where("classe", "==", userClasse));
 
-                            div.innerHTML = `
-                        <div class="quiz_card_content_top">
-                            <div class="icon">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                                <p class="difficulte">${quiz.difficulte}</p>
-                            </div>
-                            <h3>${quiz.titre}</h3>
-                            <p>${quiz.description}</p>
+                        // Définir la limite selon l'abonnement
+                        let maxQuiz = Infinity; // par défaut Premium = illimité
+                        if (userSubscription === "Forfait Gratuit") maxQuiz = 1;
+                        if (userSubscription === "Forfait Standard") maxQuiz = 5;
+
+                        // Écoute en temps réel
+                        onSnapshot(quizQuery, (querySnapshot) => {
+                            quizList.innerHTML = ""; // reset à chaque update
+
+                            if (querySnapshot.empty) {
+                                quizList.innerHTML = `<p>Aucun quiz disponible pour la classe <b>${userClasse}</b>.</p>`;
+                                return;
+                            }
+
+                            let count = 0; // compteur de quiz affichés
+
+                            querySnapshot.forEach((docSnap) => {
+                                if (count >= maxQuiz) return; // stop si on atteint la limite
+
+                                const quiz = docSnap.data();
+
+                                const div = document.createElement("div");
+                                div.classList.add("quiz-card");
+
+                                div.innerHTML = `
+                    <div class="quiz_card_content_top">
+                        <div class="icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <p class="difficulte">${quiz.difficulte}</p>
                         </div>
-                        <div class="info">
-                            <span><i class="fa-solid fa-clock"></i> ${quiz.duree} min</span>
-                            <span><i class="fa-solid fa-question"></i> ${quiz.nombreQuestions} questions</span>
-                        </div>
-                    `;
+                        <h3>${quiz.titre}</h3>
+                        <p>${quiz.description}</p>
+                    </div>
+                    <div class="info">
+                        <span><i class="fa-solid fa-clock"></i> ${quiz.duree} min</span>
+                        <span><i class="fa-solid fa-question"></i> ${quiz.nombreQuestions} questions</span>
+                    </div>
+                `;
 
-                            const btn = document.createElement("button");
-                            btn.innerHTML = `<i class="fa-solid fa-play"></i> Commencer le quiz`;
+                                const btn = document.createElement("button");
+                                btn.innerHTML = `<i class="fa-solid fa-play"></i> Commencer le quiz`;
 
-                            btn.addEventListener("click", () => {
-                                const params = new URLSearchParams({
-                                    id: docSnap.id,
-                                    titre: quiz.titre,
-                                    difficulte: quiz.difficulte,
-                                    duree: quiz.duree,
-                                    nombreQuestions: quiz.nombreQuestions
+                                btn.addEventListener("click", () => {
+                                    const params = new URLSearchParams({
+                                        id: docSnap.id,
+                                        titre: quiz.titre,
+                                        difficulte: quiz.difficulte,
+                                        duree: quiz.duree,
+                                        nombreQuestions: quiz.nombreQuestions
+                                    });
+                                    window.location.href = `quizpage.html?${params.toString()}`;
                                 });
-                                window.location.href = `quizpage.html?${params.toString()}`;
+
+                                div.appendChild(btn);
+                                quizList.appendChild(div);
+
+                                count++; // incrémente
                             });
-
-                            div.appendChild(btn);
-                            quizList.appendChild(div);
+                        }, (err) => {
+                            console.error("Erreur lors du chargement des quiz :", err);
+                            quizList.innerHTML = "<p>Erreur lors du chargement des quiz.</p>";
                         });
-                    }, (err) => {
-                        console.error("Erreur lors du chargement des quiz :", err);
-                        quizList.innerHTML = "<p>Erreur lors du chargement des quiz.</p>";
-                    });
 
-                } catch (error) {
-                    console.error("Erreur :", error);
-                    quizList.innerHTML = "<p>Erreur lors du chargement des données utilisateur.</p>";
+                    } catch (error) {
+                        console.error("Erreur :", error);
+                        quizList.innerHTML = "<p>Erreur lors du chargement des données utilisateur.</p>";
+                    }
                 }
+
             });
         }
 
@@ -639,7 +654,7 @@
                 }
             });
         }
-        
+
         document.getElementById("clearRecentQuiz").addEventListener("click", clearRecentQuiz);
         function AfficherGlobalNotifs() {
             onAuthStateChanged(auth, async (user) => {
@@ -747,6 +762,7 @@
 
         const usernamespace = document.getElementById("usernamespace");
         const userparcoursspace = document.getElementById("userparcoursspace");
+        const userSubscriptionSpace = document.getElementById("userSubscriptionSpace");
         const initialspace = document.getElementById("initial");
         const nameinput = document.getElementById("name");
         const parcoursinput = document.getElementById("parcours");
@@ -770,6 +786,7 @@
                     emailinput.value = data.email;
                     phoneinput.value = data.phone;
                     userparcoursspace.innerText = data.parcours;
+                    userSubscriptionSpace.innerText = data.souscription;
                     bioinput.value = data.bio || "";
                     initialspace.innerText = data.name.charAt(0).toUpperCase();
 
@@ -799,6 +816,96 @@
             }
         });
 
+        document.getElementById("subscriptionSpace").addEventListener("click", () => {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) return;
+
+                const userref = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userref);
+
+                if (userSnap.exists()) {
+                    const userSubscription = userSnap.data().souscription;
+                    Swal.fire({
+                        title: "Vous avez souscrit au forfait " + userSubscription,
+                        html: `      
+                    <select id="select-forfait" name="select-forfait">
+                        <option value="Forfait Standard">Forfait Standard</option>
+                        <option value="Forfait Premium">Forfait Premium</option>
+                    </select>
+
+                    <div class="payment">
+                        <p>Paiement, Copier et exécuter le code USSD et entrer la référence de paiement</p>
+                        <p>*145*1*montant*92349698*1#</p>
+                        <input type="text" id="ref" name="ref" placeholder="Entrer la référence de paiement">
+                    </div>
+                `,
+                        showCancelButton: true,
+                        cancelButtonText: "Annuler",
+                        confirmButtonText: "Valider"
+                    }).then(async (result) => {
+                        if (result.isConfirmed) {
+                            const select = document.getElementById("select-forfait");
+                            const ref = document.getElementById("ref").value;
+
+                            if (ref) {
+                                await updateDoc(userref, {
+                                    souscription: select.value,
+                                    referencePayement: ref
+                                });
+
+                                alert("✅ Modifications sauvegardées, vous êtes maintenant souscrit au " + select.value);
+                            } else {
+                                alert("⚠️ Veuillez entrer une référence de paiement.");
+                            }
+                        }
+                    });
+                }
+            });
+        });
+
+
+    </script>
+
+    <script>
+        const menu = document.getElementById("menu");
+        const section1 = document.getElementById("Dashboard");
+        const section2 = document.getElementById("mescours");
+        const section3 = document.getElementById("quiz");
+        const section4 = document.getElementById("settings");
+
+        menu.addEventListener("click", () => {
+            const aside = document.getElementById("aside");
+            if (screen.width > 900) {
+
+                if (aside.style.display === "none") {
+                    aside.style.display = "flex";
+                    section1.style.marginLeft = "18rem";
+                    section2.style.marginLeft = "18rem";
+                    section3.style.marginLeft = "18rem";
+                    section4.style.marginLeft = "18rem";
+                } else {
+                    aside.style.display = "none";
+                    section1.style.marginLeft = "0rem";
+                    section2.style.marginLeft = "0rem";
+                    section3.style.marginLeft = "0rem";
+                    section4.style.marginLeft = "0rem";
+                }
+            } else {
+                if (aside.style.display === "none") {
+                    aside.style.display = "flex";
+                    section1.style.marginLeft = "0rem";
+                    section2.style.marginLeft = "0rem";
+                    section3.style.marginLeft = "0rem";
+                    section4.style.marginLeft = "0rem";
+                } else {
+                    aside.style.display = "none";
+                    section1.style.marginLeft = "0rem";
+                    section2.style.marginLeft = "0rem";
+                    section3.style.marginLeft = "0rem";
+                    section4.style.marginLeft = "0rem";
+                }
+            }
+        }); 
     </script>
 
 
@@ -810,9 +917,7 @@
 
 
 
-
     <script type="module" src="courses.js"></script>
-
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         window.history.pushState(null, "", window.location.href);

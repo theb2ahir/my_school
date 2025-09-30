@@ -10,6 +10,8 @@ import {
     addDoc,
     getDoc,
     doc,
+    query,
+    limit
 } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
 import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
@@ -29,9 +31,18 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 // ✅ Fonction générique pour récupérer et afficher les cours
-async function getCours(collectionRef, containerId) {
+async function getCours(collectionRef, containerId, forfait) {
     const space = document.getElementById(containerId);
-    onSnapshot(collectionRef, (snapshot) => {
+
+    // Appliquer une limite en fonction du forfait
+    let q = collectionRef;
+    if (forfait === "Forfait Gratuit") {
+        q = query(collectionRef, limit(3));
+    } else if (forfait === "Forfait Standard") {
+        q = query(collectionRef, limit(5));
+    }
+
+    onSnapshot(q, (snapshot) => {
         snapshot.forEach((docSnap) => {
             const cours = docSnap.data();
 
@@ -48,42 +59,41 @@ async function getCours(collectionRef, containerId) {
                 </div>
             `;
 
+            // === Exercices ===
             const exercices = item.querySelector(".exercices");
             exercices.addEventListener("click", async (e) => {
                 e.stopPropagation();
 
-                // imaginons que cours.exercices soit ta chaîne avec les urls séparées par virgule
-                const urls = cours.exercices ? cours.exercices.split(",") : [];
+                let urls = [];
+                if (Array.isArray(cours.exercices)) {
+                    urls = cours.exercices;
+                } else if (typeof cours.exercices === "string") {
+                    urls = cours.exercices.split(",").map(u => u.trim());
+                }
 
-                // Générer les liens stylisés
-                const liens = urls.map((url, i) => {
-                    url = url.trim(); // enlever espaces inutiles
-                    return `
+                const liens = urls.map((url, i) => `
                     <div style="margin: 8px 0;">
                         <a href="${url}" target="_blank" download                   
-                        class="exercice-link"
-                        data-index="${i}"
-                        style="display:inline-block;
-                                padding:6px 12px;
-                                background:#4CAF50;
-                                color:blue;
-                                border-radius:6px;
-                                text-decoration:underline;
-                                font-size:17px;">
+                            class="exercice-link"
+                            data-index="${i}"
+                            style="display:inline-block;
+                                    padding:6px 12px;
+                                    background:#4CAF50;
+                                    color:blue;
+                                    border-radius:6px;
+                                    text-decoration:underline;
+                                    font-size:17px;">
                             📥 Exercice ${i + 1}
                         </a>
                     </div>
-                `;
-
-
-                }).join("");
+                `).join("");
 
                 Swal.fire({
                     title: 'Les exercices du ' + cours.name,
                     html: `
-                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
-                        ${liens || "<i>Aucun exercice disponible</i>"}
-                    </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                            ${liens || "<i>Aucun exercice disponible</i>"}
+                        </div>
                     `,
                     didOpen: () => {
                         document.querySelectorAll(".exercice-link").forEach(link => {
@@ -100,8 +110,6 @@ async function getCours(collectionRef, containerId) {
                                         });
                                         console.log("ExercicesDownloaded +1");
                                         console.log(`Exercice ${parseInt(index) + 1} cliqué : ${ev.currentTarget.href}`);
-                                    } else {
-                                        console.log("No stats document");
                                     }
                                 }
                             });
@@ -110,7 +118,7 @@ async function getCours(collectionRef, containerId) {
                 });
             });
 
-            // bouton lecture
+            // === Lecture ===
             const addRecentBtn = item.querySelector(".addRecent");
             addRecentBtn.addEventListener("click", async (e) => {
                 e.stopPropagation();
@@ -121,31 +129,24 @@ async function getCours(collectionRef, containerId) {
                         nbrchapitre: cours.nbrChapitres,
                         link: cours.cours1,
                     });
-                    console.log("RecentCourses added successfully");
-                    // ouvrir le PDF
                     openPDF(cours.cours1);
                 }
             });
 
-            // bouton téléchargement
+            // === Téléchargement ===
             const downloadBtn = item.querySelector(".download");
             downloadBtn.addEventListener("click", async (e) => {
                 e.stopPropagation();
                 const user = auth.currentUser;
                 if (user) {
-                    // compteur stats
                     await incrementStats(user);
-
-                    // téléchargement
                     let fileName = cours.name + ".pdf";
                     downloadPDF(cours.cours1, fileName);
                 }
             });
 
-            // ajouter l'item au DOM
             space.appendChild(item);
         });
-
     });
 }
 
@@ -158,9 +159,6 @@ async function incrementStats(user) {
         await updateDoc(firstDoc.ref, {
             coursesConsulted: increment(1),
         });
-        console.log("coursesConsulted +1");
-    } else {
-        console.log("No stats document");
     }
 }
 
@@ -176,8 +174,6 @@ function downloadPDF(url, fileName) {
 function openPDF(url) {
     window.open(url, "_blank");
 }
-
-
 async function getcoursenfonctiondeclasse() {
     onAuthStateChanged(auth, async (user) => {
         if (!user) return;
@@ -189,29 +185,63 @@ async function getcoursenfonctiondeclasse() {
 
         const data = docSnap.data();
         const classe = data.classe;
+        const forfait = data.souscription;
 
-        // Cacher toutes les sections (.D)
+        // cacher toutes les sections
         const allSections = document.querySelectorAll('.contenu-lycee .D, .contenu-college .D');
         allSections.forEach(section => section.style.display = "none");
 
-        // Variable pour stocker la grille à remplir
-        let targetGrid = null;
+        // ✅ CAS FORFAIT PREMIUM → afficher tout directement
+        if (forfait === "Forfait Premium") {
+            const lyceePaths = [
+                "secondA4", "secondeC4", "secondeD",
+                "premiereA4", "premiereC4", "premiereD",
+                "terminalA4", "terminalC4", "terminalD"
+            ];
+
+            const collegePaths = [
+                "sixieme", "cinquieme", "quatrieme", "troisieme"
+            ];
+
+            // lycée
+            for (const cl of lyceePaths) {
+                const col = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", cl);
+                const gridId = "grid_lycee_section_" + cl;
+                await getCours(col, gridId, forfait);
+                document.getElementById(gridId).parentElement.style.display = "block";
+            }
+
+            // collège
+            for (const cl of collegePaths) {
+                const col = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "College", "oNLtg7nyZebcVgRDmWID", cl);
+                const gridId = "grid_college_section_" + cl;
+                await getCours(col, gridId, forfait);
+                document.getElementById(gridId).parentElement.style.display = "block";
+            }
+
+            return; // on arrête ici
+        }
+
+        // ✅ AUTRES FORFAITS → exécuter le switch
         let path = null;
+        let targetGrid = null;
 
         switch (classe) {
+            // === LYCEE ===
             case "secondeA4":
                 path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "secondA4");
-                targetGrid = "grid_lycee_section_secondeA4";
+                targetGrid = "grid_lycee_section_secondA4";
                 break;
 
-            case "secondeCD":
-                // Deux grilles à afficher
-                await getCours(collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "secondeD"), "grid_lycee_section_secondeD");
-                await getCours(collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "secondeC4"), "grid_lycee_section_secondeC4");
+            case "secondeC4":
+                path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "secondeC4");
+                targetGrid = "grid_lycee_section_secondeC4";
+                break;
 
-                document.getElementById("secondD").style.display = "block";
-                document.getElementById("secondC4").style.display = "block";
-                return;
+            case "secondeD":
+                path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "secondeD");
+                targetGrid = "grid_lycee_section_secondeD";
+                break;
 
             case "premiereA4":
                 path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "premiereA4");
@@ -221,6 +251,11 @@ async function getcoursenfonctiondeclasse() {
             case "premiereC4":
                 path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "premiereC4");
                 targetGrid = "grid_lycee_section_premiereC4";
+                break;
+
+            case "premiereD":
+                path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "premiereD");
+                targetGrid = "grid_lycee_section_premiereD";
                 break;
 
             case "terminalA4":
@@ -233,6 +268,12 @@ async function getcoursenfonctiondeclasse() {
                 targetGrid = "grid_lycee_section_terminalC4";
                 break;
 
+            case "terminalD":
+                path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", "terminalD");
+                targetGrid = "grid_lycee_section_terminalD";
+                break;
+
+            // === COLLEGE ===
             case "sixieme":
                 path = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "College", "oNLtg7nyZebcVgRDmWID", "sixieme");
                 targetGrid = "grid_college_section_sixieme";
@@ -255,16 +296,12 @@ async function getcoursenfonctiondeclasse() {
         }
 
         if (path && targetGrid) {
-            await getCours(path, targetGrid);
-            // Affiche le parent .D de la grille
+            await getCours(path, targetGrid, forfait);
             document.getElementById(targetGrid).parentElement.style.display = "block";
         }
     });
 }
 
 
+
 getcoursenfonctiondeclasse();
-
-
-
-

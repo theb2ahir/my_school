@@ -13,6 +13,8 @@
 </head>
 
 <body>
+    <canvas id="bgCanvas"></canvas>
+
     <header>
         <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
         <nav>
@@ -90,7 +92,8 @@
         </div>
     </div>
 
-    <section class="acceuil">
+    <section class="acceuil" id="acceuil">
+
         <main>
             <div class="hero">
                 <h1>Apprends</h1>
@@ -98,16 +101,16 @@
             </div>
 
             <p class="hero-text">
-                Découvre une nouvelle façon d'apprendre avec de cours interactifs , des quiz amusants et un suivi
-                personnalisé. Rejoins plus de 10 000 élèves progressent chaque jour ! 🚀
+                Découvre une nouvelle façon d'apprendre avec des cours interactifs , des quiz amusants et un suivi
+                personnalisé. Rejoins plus de 10 000 élèves progressant chaque jour ! 🚀
             </p>
 
             <div class="main-button">
                 <a id="openConnexion" class="btn-gradient">
-                    Commencer gratuitement <span>➔</span>
+                    Commencer <span>➔</span>
                 </a>
                 <a href="#" class="btn-link">
-                    <span>▶</span> Voir la démo
+                    <span>▶</span> voir une demo
                 </a>
             </div>
 
@@ -323,6 +326,7 @@
             collection,
             getDocs,
             addDoc,
+            getDoc,
             doc,
             setDoc,
         } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
@@ -428,6 +432,7 @@
                         phone: phonenumber || "",
                         parcours: parcours || "",
                         classe: classe || "",
+                        souscription: "",
                         dateInscription: new Date(),
                     });
 
@@ -443,7 +448,7 @@
                     document.getElementById("inscriptionLoader").style.display = "none";
                     alert("Compte créé avec succès , bienvenue sur My School !");
                     console.log("Compte créé avec succès , bienvenue sur My School !", user.uid);
-                    location.replace("HomePage.html");
+                    location.replace("subscriptionPage.html");
                 } catch (error) {
                     console.log("Erreur de création de compte : " + error.message);
                 }
@@ -470,11 +475,16 @@
 
 
         document.getElementById("btnConnexion").addEventListener("click", async () => {
+            connexion();
+        });
+
+        async function connexion() {
             const email = document.getElementById("email-connexion").value;
             const password = document.getElementById("password-connexion").value;
             const emailError = document.getElementById("ConnectionemailError");
             const passwordError = document.getElementById("ConnectionpasswordError");
-            if (!email && !password) {
+
+            if (!email || !password) {
                 alert("Veuillez remplir tous les champs");
                 return;
             }
@@ -483,20 +493,31 @@
                 emailError.innerHTML = "Veuillez entrer une adresse email valide";
                 return;
             }
+
             document.getElementById("connexionLoader").style.display = "flex";
 
-            signInWithEmailAndPassword(auth, email, password)
-                .then((userCredential) => {
-                    console.log("Connecté :", userCredential.user);
+            try {
+                // ✅ Authentification
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                console.log("Connecté :", user);
 
+                // ✅ Récupération du document Firestore APRÈS connexion
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+
+                if (userSnap.exists() && userSnap.data().souscription) {
                     location.replace("HomePage.html");
-                })
-                .catch((error) => {
-                    console.log("Erreur de connexion : " + error.message);
-                });
-
-            document.getElementById("connexionLoader").style.display = "none";
-        });
+                } else {
+                    location.replace("subscriptionPage.html");
+                }
+            } catch (error) {
+                console.log("Erreur de connexion :", error.message);
+                alert("Email ou mot de passe incorrect");
+            } finally {
+                document.getElementById("connexionLoader").style.display = "none";
+            }
+        }
 
     </script>
 
@@ -529,7 +550,69 @@
         document.querySelector(".inscription").addEventListener("click", () => {
             document.querySelector(".inscription_container").classList.add("active");
         });
+
+
+
     </script>
+
+
+
+    <script>
+        const canvas = document.getElementById("bgCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Beaucoup de symboles (Maths, Chimie, Histoire-Géo)
+        const symbols = [
+            // Maths
+            "∑", "π", "√", "Δ", "∞", "≈", "≠", "≤", "≥", "∫", "∂", "θ", "λ", "Ω", "µ", "±", "∇", "≡",
+            // Chimie
+            "H₂O", "NaCl", "C₆H₁₂O₆", "CO₂", "O₂", "N₂", "Fe", "Au", "Ag", "Cu", "Pb", "Hg", "Zn", "K⁺", "Cl⁻", "SO₄²⁻",
+            // Histoire - Géographie
+            "🌍", "🌎", "🌏", "🗺️", "🏛️", "⚖️", "📜", "🏺", "🏰", "⛩️", "✒️", "⛵", "🛡️", "⚔️", "⏳", "🪙", "📚"
+        ];
+
+        let particles = [];
+        for (let i = 0; i < 180; i++) {  // augmente le nombre si tu veux plus d’éléments
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                dx: (Math.random() - 0.5) * 1.5,
+                dy: (Math.random() - 0.5) * 1.5,
+                size: Math.random() * 22 + 14
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                ctx.font = `${p.size}px Arial`;
+                ctx.fillStyle = "rgba(147, 51, 234, 0.8)"; // violet translucide
+                ctx.fillText(p.symbol, p.x, p.y);
+
+                // mouvement
+                p.x += p.dx;
+                p.y += p.dy;
+
+                // rebonds
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
 </body>
 
 </html>

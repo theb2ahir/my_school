@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souscription | My School</title>
+    <link rel="stylesheet" href="subscriptionPage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+
+<body>
+    <h1>Choisissez votre souscription</h1>
+
+    <div class="plans">
+        <!-- Forfait Gratuit -->
+        <div class="plan">
+            <h2>Forfait Gratuit</h2>
+            <p class="duration">Durée : 1 semaine</p>
+            <p class="price">0 FCFA</p>
+            <ul>
+                <li>📝 <strong>1 quiz par semaine</strong></li>
+                <li>📚 Télécharger seulement <strong>5 cours</strong></li>
+                <li>✏️ Télécharger seulement <strong>5 exercices</strong></li>
+            </ul>
+            <a href="#" class="btn"><span class="loader" id="inscriptionLoader"></span>S'inscrire</a>
+        </div>
+
+        <!-- Forfait Standard -->
+        <div class="plan">
+            <span class="badge">Populaire</span>
+            <h2>Forfait Standard</h2>
+            <p class="duration">Durée : 3 mois</p>
+            <p class="price">7000 FCFA</p>
+            <ul>
+                <li>📝 <strong>5 quiz par semaine</strong></li>
+                <li>📚 Accès à <strong>tous les cours</strong> de votre classe</li>
+                <li>✏️ Accès à <strong>tous les exercices</strong> de votre parcours</li>
+                <li>⚡ Support prioritaire</li>
+            </ul>
+            <a href="#" class="btn"><span class="loader" id="inscriptionLoader"></span>S'inscrire</a>
+        </div>
+
+        <!-- Forfait Premium -->
+        <div class="plan">
+            <h2>Forfait Premium</h2>
+            <p class="duration">Durée : 7 mois</p>
+            <p class="price">15000 FCFA</p>
+            <ul>
+                <li>🎯 <strong>Quiz illimités</strong></li>
+                <li>📚 Tous les cours et exercices de votre classe</li>
+                <li>🌐 Accès aussi aux autres classes de votre parcours</li>
+                <li>🎁 Bonus : annales, fiches de révision, suivi premium</li>
+            </ul>
+            <a href="#" class="btn"><span class="loader" id="inscriptionLoader"></span>S'inscrire</a>
+        </div>
+    </div>
+
+
+
+
+    <script type="module">
+        import {
+            getAuth,
+            signOut,
+            onAuthStateChanged,
+            updateProfile,
+            createUserWithEmailAndPassword,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            onSnapshot,
+            deleteDoc,
+            where,
+            query,
+            addDoc,
+            doc,
+            setDoc,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const buttons = document.querySelectorAll('.plan .btn');
+                const userRef = doc(db, "users", user.uid);
+                const docSnap = await getDoc(userRef);
+
+                if (docSnap.data().souscription) {
+                    Swal.fire("⚠️ Vous avez déjà souscrit au forfait " + docSnap.data().souscription, "Vous pouvez vous connecter pour modifier votre souscription", "warning");
+                    window.location.replace("HomePage.html");
+                } else {
+                    document.getElementById("inscriptionLoader").style.display = "flex";
+                    buttons.forEach(btn => {
+                        btn.addEventListener('click', async (e) => {
+                            e.preventDefault();
+                            const plan = btn.closest('.plan').querySelector('h2').textContent;
+                            const userRef = doc(db, "users", user.uid);
+
+                            // ✅ Ouvrir Swal de paiement
+                            Swal.fire({
+                                title: "Souscription au " + plan,
+                                html: `
+                                <div class="payment">
+                                <p>Copiez et exécutez le code USSD ci-dessous puis entrez la référence de paiement :</p>
+                                <p><b>*145*1*montant*92349698*1#</b></p>
+                                <input type="text" id="ref" name="ref" class="swal2-input" placeholder="Entrer la référence de paiement">
+                                </div>
+                            `,
+                                confirmButtonText: "Valider",
+                                showCancelButton: true,
+                                cancelButtonText: "Annuler"
+                            }).then(async (result) => {
+                                if (result.isConfirmed) {
+                                    const ref = document.getElementById("ref").value.trim();
+                                    if (!ref) {
+                                        Swal.fire("⚠️ Oups", "Veuillez entrer une référence de paiement.", "warning");
+                                        return;
+                                    }
+
+                                    await updateDoc(userRef, {
+                                        souscription: plan,
+                                        referencePayement: ref
+                                    });
+
+                                    Swal.fire("✅ Succès", "Vous êtes maintenant souscrit au " + plan, "success")
+                                        .then(() => window.location.replace("HomePage.html"));
+                                }
+                            });
+                        });
+                    });
+                }
+
+                document.getElementById("inscriptionLoader").style.display = "none";
+            } else {
+                window.location.replace("acceuil.html");
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

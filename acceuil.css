@@ -106,9 +106,15 @@ header nav p {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background: var(--secondary-gradient);
     min-height: 100vh;
     padding: 0 1rem;
+    background-color: transparent;
+}
+#bgCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    max-width:  100%;
 }
 
 .acceuil main {
@@ -147,6 +153,7 @@ header nav p {
     margin-top: 10px;
     padding: 0;
     color: black;
+    height: 100%;
     font-weight: bold;
     line-height: 1.1;
 }
@@ -185,6 +192,7 @@ header nav p {
     transition: transform 0.2s ease, opacity 0.2s ease;
     font-size: clamp(0.9rem, 2.5vw, 1rem);
     white-space: nowrap;
+    cursor: pointer;
 }
 
 .btn-gradient:hover {
@@ -205,7 +213,7 @@ header nav p {
 }
 
 .btn-link:hover {
-    color: #9333ea;
+    color: #3352ea;
 }
 
 /* Section info responsive */

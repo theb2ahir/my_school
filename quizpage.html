@@ -27,7 +27,7 @@
                 <div class="info">
                     <i>📖</i>
                     <div class="quiz_title_and_nbrquestions">
-                        <h1 id="titre">Quiz de Mathématiques</h1>
+                        <h1 id="titre">Chargement...</h1>
                         <p>Question <span id="currentQuestion">1</span> sur <span id="nombreQuestions">10</span></p>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                 <div class="top_right_part">
                     <div class="timer">
                         <i class="fa-solid fa-clock"></i>
-                        <div class="decompte" id="decompte">10:20</div>
+                        <div class="decompte" id="decompte">Chargement...</div>
                     </div>
                     <i class="fas fa-cancel" id="cancelQuiz"></i>
                 </div>
@@ -44,10 +44,10 @@
 
             <div class="quiz">
                 <div class="top">
-                    <p id="difficulte">Facile</p>
+                    <p id="difficulte">chargement...</p>
                 </div>
                 <div class="question">
-                    <h2 id="intitule">Quel est le plus grand nombre ?</h2>
+                    <h2 id="intitule">Chargement...</h2>
                     <div class="answers" id="options">
 
                     </div>
@@ -154,7 +154,7 @@
         function afficherQuestion() {
             const q = quizData.questions[currentIndex];
             currentQuestionEl.textContent = currentIndex + 1;
-            intituleEl.textContent = q.intitule;
+            intituleEl.textContent = q.intitule || q.question;
 
             // Affichage des options
             optionsEl.innerHTML = "";
@@ -162,7 +162,7 @@
                 const btn = document.createElement("button");
                 btn.classList.add("option-btn");
                 btn.textContent = opt;
-                btn.onclick = () => verifierReponse(opt, q.bonneReponse);
+                btn.onclick = () => verifierReponse(opt, q.bonneReponse || q.reponse);
                 optionsEl.appendChild(btn);
             });
 
