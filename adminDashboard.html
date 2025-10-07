@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="adminDashboard.css">
+    <link rel="stylesheet" href="table.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <title>My School | Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Admin | my shool</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-bars" id="menu"></i>
+            <h1><i class="fa-solid fa-graduation-cap"></i> My School</h1>
+        </div>
+        <div class="search">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" placeholder="Rechercher....">
+        </div>
+        <div class="notif">
+            <i class="fa-solid fa-bell"></i>
+            <p class="indicator" id="indicator"></p>
+        </div>
+    </header>
+
+    <aside id="aside">
+        <nav>
+            <p data-target="Dashboard"><i data-lucide="layout-dashboard"></i> Vue d'ensemble</p>
+            <p data-target="Utilisateurs"><i data-lucide="users"></i> Utilisateurs</p>
+            <p data-target="cours"><i data-lucide="book-open"></i> Cours</p>
+            <p data-target="quiz"><i data-lucide="trophy"></i> Quiz</p>
+            <p data-target="analytiques"><i data-lucide="bar-chart-3"></i> Analytiques</p>
+        </nav>
+    </aside>
+
+    <section id="Dashboard">
+        <div class="statistiques">
+            <div class="item">
+                <div class="info">
+                    <h4>Utilisateurs totaux</h4>
+                    <p id="usersSignups"></p>
+                </div>
+                <i class="fa-solid fa-user-group" style="color: rgb(0, 166, 255);"></i>
+            </div>
+
+            <div class="item">
+                <div class="info">
+                    <h4>Inscriptions en attente</h4>
+                    <p id="userInscriptionsWaiting"></p>
+                </div>
+                <i class="fa-solid fa-hourglass-half" style="color: rgb(0, 255, 102);"></i>
+            </div>
+
+            <div class="item">
+                <div class="info">
+                    <h4>Inscriptions validées</h4>
+                    <p id="userInscriptionsValided"></p>
+                </div>
+                <i class="fa-solid fa-user-check" style="color: rgb(230, 0, 255);"></i>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <h4>Inscriptions decliner</h4>
+                    <p id="userInscriptionsDecliner"></p>
+                </div>
+                <i class="fa-solid fa-xmark" style="color: rgb(255, 0, 68);"></i>
+            </div>
+
+            <div class="item">
+                <div class="info">
+                    <h4>Quiz disponibles</h4>
+                    <p id="allQuiz"></p>
+                </div>
+                <i class="fa-solid fa-trophy" style="color: rgb(0, 255, 255);"></i>
+            </div>
+
+            <div class="item">
+                <div class="info">
+                    <h4>Total paiements</h4>
+                    <p id="payment">220 000 fcfa</p>
+                </div>
+                <i class="fa-solid fa-coins" style="color: rgb(140, 255, 0);"></i>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="content_left">
+                <div class="recentActivities">
+                    <h1>Activités récentes</h1>
+                    <div class="activities" id="adminNotifs">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="content_right">
+                <div class="actionsRapides">
+                    <h1>Actions rapides</h1>
+                    <div class="actions">
+                        <p class="createuser">Creer un utilisateur</p>
+                        <p class="createcours">Creer un cours</p>
+                        <p class="createquiz" onclick="window.location.href='addQuiz.html'">Creer un quiz</p>
+                        <p class="sendnotification">Envoyer une notification</p>
+                        <p class="generatereport">Générer un rapport</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="Utilisateurs">
+        <div class="top">
+            <div class="first">
+                <div class="searchbar">
+                    <i class="fa-solid fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher un user">
+                </div>
+                <div class="filter">
+                    <i class="fa-solid fa-filter"></i>
+                    <select name="filter" id="filter">
+                        <option value="all">Tous</option>
+                        <option value="valide">Inscription Valider</option>
+                        <option value="enattente">Inscription en attete</option>
+                        <option value="decliner">Inscription decliner</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tableau">
+            <table>
+                <thead>
+                    <tr>
+                        <th>UTILISATEUR</th>
+                        <th>PARCOURS</th>
+                        <th>CLASSE</th>
+                        <th>STATUT</th>
+                        <th>DATE INSCRIPTION</th>
+                        <th>FORFAIT</th>
+                        <th>REF DE PAIEMENT</th>
+                        <th>STATISTIQUES</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="users-table">
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <div class="user-info">
+                                <div class="avatar">M</div>
+                                <div>
+                                    <div><strong>Marie Dubois</strong></div>
+                                    <div class="email">marie.dubois@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Lycée</td>
+                        <td>seconde A4</td>
+                        <td><span class="status valide">validé</span></td>
+                        <td>2024-01-15</td>
+                        <td>Forait standard - 2 jours restant</td>
+                        <td>123456789</td>
+                        <td>24 quiz • 8 cours<br><small>Moyenne: 85%</small></td>
+                        <td class="actions">
+                            <i class="fa-solid fa-eye" title="voir"></i>
+                            <i class="fa-solid fa-check" title="valider inscription"></i>
+                            <i class="fa-solid fa-xmark" title="decliner inscription"></i>
+                            <i class="fa-solid fa-pen" title="modifier"></i>
+                            <i class="fa-solid fa-trash" title="supprimer"></i>
+                        </td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="cours">
+
+        <div class="contenu">
+            <div class="contenu-lycee">
+                <div class="D" id="secondA4">
+                    <h3>Seconde A4 </h3>
+                    <div class="grid" id="grid_lycee_section_secondA4"></div>
+                </div>
+                <div class="D" id="premiereA4">
+                    <h3>Première A4 </h3>
+                    <div class="grid" id="grid_lycee_section_premiereA4"></div>
+                </div>
+                <div class="D" id="terminalA4">
+                    <h3>Terminal A4 </h3>
+                    <div class="grid" id="grid_lycee_section_terminalA4"></div>
+                </div>
+                <div class="D" id="secondC4">
+                    <h3>Seconde C4 </h3>
+                    <div class="grid" id="grid_lycee_section_secondeC4"></div>
+                </div>
+                <div class="D" id="premiereC4">
+                    <h3>Première C4 </h3>
+                    <div class="grid" id="grid_lycee_section_premiereC4"></div>
+                </div>
+                <div class="D" id="terminalC4">
+                    <h3>Terminal C4 </h3>
+                    <div class="grid" id="grid_lycee_section_terminalC4"></div>
+                </div>
+                <div class="D" id="secondD">
+                    <h3>Seconde D </h3>
+                    <div class="grid" id="grid_lycee_section_secondeD"></div>
+                </div>
+                <div class="D" id="premiereD">
+                    <h3>Première D </h3>
+                    <div class="grid" id="grid_lycee_section_premiereD"></div>
+                </div>
+                <div class="D" id="terminalD">
+                    <h3>Terminal D </h3>
+                    <div class="grid" id="grid_lycee_section_terminalD"></div>
+                </div>
+            </div>
+
+            <!-- Contenu Collège -->
+            <div class="contenu-college">
+                <div class="D" id="sixieme">
+                    <h3>Sixième </h3>
+                    <div class="grid" id="grid_college_section_sixieme"></div>
+                </div>
+                <div class="D" id="cinquieme">
+                    <h3>Cinquième </h3>
+                    <div class="grid" id="grid_college_section_cinquieme"></div>
+                </div>
+                <div class="D" id="quatrieme">
+                    <h3>Quatrième </h3>
+                    <div class="grid" id="grid_college_section_quatrieme"></div>
+                </div>
+                <div class="D" id="troisieme">
+                    <h3>Troisième </h3>
+                    <div class="grid" id="grid_college_section_troisieme"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <div class="tableau">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TITRE</th>
+                        <th>PARCOURS</th>
+                        <th>CLASSE</th>
+                        <th>DESCRIPTION</th>
+                        <th>DIFFICULTÉ</th>
+                        <th>DUREE</th>
+                        <th>NOMBRE DE QUESTIONS</th>
+                        <th>REPONSE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="quiz-container">
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="analytiques">
+        <h1>Section Analytiques non disponible pour le moment</h1>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script type="module">
+        import {
+            getAuth,
+            onAuthStateChanged,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            onSnapshot,
+            addDoc,
+            getDoc,
+            where,
+            doc,
+            query,
+            limit
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const menu = document.getElementById("menu");
+        const aside = document.getElementById("aside");
+        const Dashboard = document.getElementById("Dashboard");
+        const Utilisateurs = document.getElementById("Utilisateurs");
+        const quiz = document.getElementById("quiz");
+        const cours = document.getElementById("cours");
+        const analytiques = document.getElementById("analytiques");
+
+        menu.addEventListener("click", () => {
+            aside.classList.toggle("active")
+            if (aside.classList.contains("active")) {
+                Dashboard.style.marginLeft = "18rem";
+                Utilisateurs.style.marginLeft = "18rem";
+                quiz.style.marginLeft = "18rem";
+                cours.style.marginLeft = "18rem";
+                analytiques.style.marginLeft = "18rem";
+            } else {
+                Dashboard.style.marginLeft = "0rem";
+                Utilisateurs.style.marginLeft = "0rem";
+                quiz.style.marginLeft = "0rem";
+                cours.style.marginLeft = "0rem";
+                analytiques.style.marginLeft = "0rem";
+            }
+
+        })
+
+        const navItems = document.querySelectorAll("nav p");
+        const sections = document.querySelectorAll("section");
+
+        navItems.forEach(item => {
+            item.addEventListener("click", () => {
+                // Retirer l'état actif de tous les boutons
+                navItems.forEach(i => i.classList.remove("active"));
+                // Masquer toutes les sections
+                sections.forEach(sec => sec.style.display = "none");
+
+                // Ajouter l'état actif sur le bouton cliqué
+                item.classList.add("active");
+                // Afficher la section correspondante
+                const targetId = item.getAttribute("data-target");
+                document.getElementById(targetId).style.display = "block";
+            });
+        });
+        document.querySelector('nav p[data-target="Dashboard"]').click();
+
+
+        async function afficherAdminNotifs() {
+            const container = document.getElementById("adminNotifs");
+
+            onSnapshot(collection(db, "adminNotifs"), async (snapshot) => {
+                container.innerHTML = ""; // reset à chaque changement
+
+                if (!snapshot.empty) {
+                    snapshot.forEach((doc) => {
+                        const notifData = doc.data();
+                        const date = notifData.date.toDate(); // conversion Firestore -> JS Date
+                        const tempsPasse = timeAgo(date);
+
+                        container.innerHTML += `
+                        <div class="activitie">
+                            <i class="fa-solid ${notifData.icon}" style="color: rgb(0, 153, 255);"></i>
+                            <div class="info">
+                                <h4 id="message">${notifData.titre}</h4>
+                                <p id="Theuser">${notifData.info}</p>
+                            </div>
+                            <p id="date"> ${tempsPasse}</p>
+                        </div>
+                        `;
+                    });
+                } else {
+                    container.innerHTML = "<p>Vous n'avez pas de notifications</p>";
+                }
+            });
+
+
+
+        }
+
+        function timeAgo(date) {
+            const now = new Date();
+            const seconds = Math.floor((now - date) / 1000);
+
+            const intervals = [
+                { label: 'an', seconds: 31536000 },
+                { label: 'mois', seconds: 2592000 },
+                { label: 'jour', seconds: 86400 },
+                { label: 'heure', seconds: 3600 },
+                { label: 'minute', seconds: 60 },
+                { label: 'seconde', seconds: 1 }
+            ];
+
+            for (const interval of intervals) {
+                const count = Math.floor(seconds / interval.seconds);
+                if (count > 0) {
+                    return `il y a ${count} ${interval.label}${count > 1 ? 's' : ''}`;
+                }
+            }
+            return "à l'instant";
+        }
+        async function getCours(col, gridId) {
+            const space = document.getElementById(gridId);
+
+            onSnapshot(col, (snapshot) => {
+                snapshot.forEach((docSnap) => {
+                    const cours = docSnap.data();
+
+                    // créer l'élément
+                    const item = document.createElement("div");
+                    item.classList.add("cardDesCours");
+                    item.innerHTML = `
+                <i class="iconlivre">📖</i>
+                <h4>${cours.name}</h4>
+                <div style="display: flex; align-items: center;justify-content:space-between;width: 100%;margin-top:1rem;">
+                    <i class="edit fa-solid fa-pen" title="editer" style="color:rgba(32, 236, 49, 1);"></i>
+                    <i class="exercices fa-solid fa-list" title="voir les exercices"></i>
+                    <i class= "delete fa-solid fa-trash" title="supprimer" style="color:red"></i>
+                </div>
+            `;
+                    const edit = item.querySelector(".edit");
+                    edit.addEventListener("click", async (e) => {
+                        e.stopPropagation();
+
+                        const coursHTML = `
+                    <form id="editForm">
+                        <div class="form-group">
+                            <label>Nom :</label>
+                            <input type="text" id="name" value="${cours.name || ""}" required>
+
+                            <label>Lien du cours :</label>
+                            <input type="text" id="link" value="${cours.cours1 || ""}" required>
+
+                            <label>Exercices (séparés par des virgules) :</label>
+                            <textarea id="exercices" rows="3">${Array.isArray(cours.exercices) ? cours.exercices.join(", ") : cours.exercices || ""}</textarea>
+
+                            <label>Nombre de chapitres :</label>
+                            <input type="number" id="nbrchapitre" value="${cours.nbrChapitres || 0}" required>
+                        </div>
+                    </form>
+                `;
+
+                        Swal.fire({
+                            title: "Modifier le cours",
+                            html: coursHTML,
+                            width: "700px",
+                            confirmButtonText: "💾 Enregistrer",
+                            cancelButtonText: "Annuler",
+                            showCancelButton: true,
+                            focusConfirm: false,
+                            preConfirm: () => {
+                                const updatedCours = {
+                                    name: document.getElementById("name").value.trim(),
+                                    cours1: document.getElementById("link").value.trim(),
+                                    exercices: document.getElementById("exercices").value.split(",").map(e => e.trim()).filter(Boolean),
+                                    nbrChapitres: parseInt(document.getElementById("nbrchapitre").value),
+                                };
+                                return updatedCours;
+                            }
+                        }).then(async (result) => {
+                            if (result.isConfirmed) {
+                                try {
+                                    await updateDoc(doc(db, "Parcours", docSnap.id), result.value);
+                                    Swal.fire("✅ Succès", "Le cours a été mis à jour avec succès !", "success");
+                                } catch (err) {
+                                    console.error(err);
+                                    Swal.fire("❌ Erreur", "Impossible de mettre à jour le cours.", "error");
+                                }
+                            }
+                        });
+                    });
+
+                    // === 🗑️ SUPPRIMER ===
+                    const del = item.querySelector(".delete");
+                    del.addEventListener("click", async (e) => {
+                        e.stopPropagation();
+
+                        const confirmDelete = await Swal.fire({
+                            title: `Supprimer "${cours.name}" ?`,
+                            text: "Cette action est irréversible.",
+                            icon: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#e74c3c",
+                            cancelButtonColor: "#3085d6",
+                            confirmButtonText: "Oui, supprimer",
+                            cancelButtonText: "Annuler"
+                        });
+
+                        if (confirmDelete.isConfirmed) {
+                            try {
+                                await deleteDoc(doc(db, "Parcours", docSnap.id));
+                                Swal.fire("🗑️ Supprimé", "Le cours a été supprimé avec succès.", "success");
+                            } catch (error) {
+                                console.error(error);
+                                Swal.fire("❌ Erreur", "Impossible de supprimer le cours.", "error");
+                            }
+                        }
+                    });
+                    // === Exercices ===
+                    const exercices = item.querySelector(".exercices");
+                    exercices.addEventListener("click", async (e) => {
+                        e.stopPropagation();
+
+                        let urls = [];
+                        if (Array.isArray(cours.exercices)) {
+                            urls = cours.exercices;
+                        } else if (typeof cours.exercices === "string") {
+                            urls = cours.exercices.split(",").map(u => u.trim());
+                        }
+
+                        const liens = urls.map((url, i) => `
+                    <div style="margin: 8px 0;">
+                        <a href="${url}" target="_blank" download                   
+                            class="exercice-link"
+                            data-index="${i}"
+                            style="display:inline-block;
+                                    padding:6px 12px;
+                                    background:#4CAF50;
+                                    color:blue;
+                                    border-radius:6px;
+                                    text-decoration:underline;
+                                    font-size:17px;">
+                            📥 Exercice ${i + 1}
+                        </a>
+                    </div>
+                `).join("");
+
+                        Swal.fire({
+                            title: 'Les exercices du ' + cours.name,
+                            html: `
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+                            ${liens || "<i>Aucun exercice disponible</i>"}
+                        </div>
+                    `,
+                            didOpen: () => {
+                                document.querySelectorAll(".exercice-link").forEach(link => {
+                                    link.addEventListener("click", async (ev) => {
+                                        const index = ev.currentTarget.dataset.index;
+                                        const user = auth.currentUser;
+                                        if (user) {
+                                            const StatsDocRef = collection(db, "users", user.uid, "stats");
+                                            const statsSnap = await getDocs(StatsDocRef);
+                                            if (!statsSnap.empty) {
+                                                const firstDoc = statsSnap.docs[0];
+                                                await updateDoc(firstDoc.ref, {
+                                                    ExercicesDownloaded: increment(1),
+                                                });
+                                                console.log("ExercicesDownloaded +1");
+                                                console.log(`Exercice ${parseInt(index) + 1} cliqué : ${ev.currentTarget.href}`);
+                                            }
+                                        }
+                                    });
+                                });
+                            }
+                        });
+                    });
+
+
+
+                    space.appendChild(item);
+                });
+            });
+        }
+
+
+
+        async function getcoursenfonctiondeclasse() {
+            // === LYCÉE ===
+            const lyceePaths = [
+                "secondA4", "secondeC4", "secondeD",
+                "premiereA4", "premiereC4", "premiereD",
+                "terminalA4", "terminalC4", "terminalD"
+            ];
+
+            for (const cl of lyceePaths) {
+                const col = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "lycee", "5RSQraTk7FfdQmkhP1V4", cl);
+                const gridId = "grid_lycee_section_" + cl;
+                await getCours(col, gridId);
+                document.getElementById(gridId).parentElement.style.display = "block";
+            }
+
+            // === COLLÈGE ===
+            const collegePaths = [
+                "sixieme", "cinquieme", "quatrieme", "troisieme"
+            ];
+
+            for (const cl of collegePaths) {
+                const col = collection(db, "Parcours", "Ja5uLjAphmST6pj39hHv", "College", "oNLtg7nyZebcVgRDmWID", cl);
+                const gridId = "grid_college_section_" + cl;
+                await getCours(col, gridId);
+                document.getElementById(gridId).parentElement.style.display = "block";
+            }
+        }
+
+
+        // Fonction principale pour charger les utilisateurs selon le filtre
+        async function getUsers(filterValue = "all") {
+            let usersRef = collection(db, "users");
+            let q = usersRef;
+
+            // 🔹 Appliquer le filtre Firestore si ce n'est pas "all"
+            if (filterValue !== "all") {
+                q = query(usersRef, where("statut", "==", filterValue));
+            }
+
+            // 🔹 On écoute en temps réel
+            onSnapshot(q, async (snapshot) => {
+                const table = document.getElementById("users-table");
+                table.innerHTML = ""; // vider avant de recharger
+
+                for (const docSnap of snapshot.docs) {
+                    const user = docSnap.data();
+                    const userId = docSnap.id;
+                    const avatar = user.name ? user.name.slice(0, 1).toUpperCase() : "?";
+
+                    // --- Récupération de la sous-collection stats ---
+                    const statsRef = collection(db, "users", userId, "stats");
+                    const statsSnap = await getDocs(statsRef);
+
+                    let stats = {
+                        ExercicesDownloaded: 0,
+                        coursesConsulted: 0,
+                        quizzesFailed: 0,
+                        quizzesPassed: 0,
+                    };
+
+                    if (!statsSnap.empty) {
+                        const firstStatsDoc = statsSnap.docs[0].data();
+                        stats = {
+                            ExercicesDownloaded: firstStatsDoc.ExercicesDownloaded || 0,
+                            coursesConsulted: firstStatsDoc.coursesConsulted || 0,
+                            quizzesFailed: firstStatsDoc.quizzesFailed || 0,
+                            quizzesPassed: firstStatsDoc.quizzesPassed || 0,
+                        };
+                    }
+
+                    const totalQuizzes = stats.quizzesPassed + stats.quizzesFailed;
+                    const moyenne = totalQuizzes > 0 ? ((stats.quizzesPassed / totalQuizzes) * 100).toFixed(1) : 0;
+
+                    // --- Création d'une ligne du tableau ---
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                <td>
+                    <div class="user-info">
+                        <div class="avatar">${avatar}</div>
+                        <div>
+                            <div><strong>${user.name || "—"}</strong></div>
+                            <div class="email">${user.email || "—"}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>${user.parcours || "—"}</td>
+                <td>${user.classe || "—"}</td>
+                <td><span class="status ${user.statut || "inactif"}">${user.statut || "inactif"}</span></td>
+                <td>${user.dateInscription ? user.dateInscription.toDate().toString().split("GMT")[0].trim() : "—"}</td>
+                <td>${user.souscription || "—"}</td>
+                <td>${user.referencePayement || "—"}</td>
+                <td style="font-size:14px;line-height:1.5;">
+                    ${stats.quizzesPassed} / ${stats.quizzesFailed} , ${stats.coursesConsulted} , ${stats.ExercicesDownloaded}
+                </td>
+                <td class="actions">
+                    <i class="fa-solid fa-eye" title="voir les statistiques" style="color:blue;cursor:pointer;"></i>
+                    <i class="fa-solid fa-check" title="valider inscription" style="color:green;cursor:pointer;"></i>
+                    <i class="fa-solid fa-hourglass-half" title="en attente verification" style="color:orange;cursor:pointer;"></i>
+                    <i class="fa-solid fa-xmark" title="décliner inscription" style="color:orange;cursor:pointer;"></i>
+                    <i class="fa-solid fa-trash" title="supprimer" style="color:red;cursor:pointer;"></i>
+                </td>
+            `;
+
+                    // --- Boutons d’action ---
+                    const validateBtn = tr.querySelector(".fa-check");
+                    const declineBtn = tr.querySelector(".fa-xmark");
+                    const deleteBtn = tr.querySelector(".fa-trash");
+                    const attenteBtn = tr.querySelector(".fa-hourglass-half");
+                    const viewBtn = tr.querySelector(".fa-eye");
+
+                    validateBtn.addEventListener("click", async () => {
+                        if (confirm(`Valider l'inscription de ${user.name} ?`)) {
+                            await updateDoc(doc(db, "users", userId), {
+                                statut: "valide",
+                                message: "Votre inscription a été validée, paiement vérifié. Bonne étude !"
+                            });
+                            alert(`✅ L'utilisateur ${user.name} a été validé.`);
+                        }
+                    });
+
+                    attenteBtn.addEventListener("click", async () => {
+                        if (confirm(`Mettre ${user.name} en attente ?`)) {
+                            await updateDoc(doc(db, "users", userId), {
+                                statut: "enattente",
+                                message: "Votre inscription est en attente pour vérification du paiement."
+                            });
+                            alert(`🕒 L'utilisateur ${user.name} est en attente.`);
+                        }
+                    });
+
+                    declineBtn.addEventListener("click", async () => {
+                        if (confirm(`Décliner ${user.name} ?`)) {
+                            await updateDoc(doc(db, "users", userId), {
+                                statut: "decliner",
+                                message: "Votre inscription a été déclinée pour paiement non valide."
+                            });
+                            alert(`⚠️ L'inscription de ${user.name} a été déclinée.`);
+                        }
+                    });
+
+                    deleteBtn.addEventListener("click", async () => {
+                        if (confirm(`Supprimer ${user.name} ?`)) {
+                            await deleteDoc(doc(db, "users", userId));
+                            alert(`❌ Utilisateur ${user.name} supprimé.`);
+                        }
+                    });
+
+                    viewBtn.addEventListener("click", () => {
+                        Swal.fire({
+                            title: `Statistiques de ${user.name}`,
+                            html: `
+                        <div style="text-align:left;">
+                            <p>Exercices téléchargés : ${stats.ExercicesDownloaded}</p>
+                            <p>Quizzes réussis : ${stats.quizzesPassed}</p>
+                            <p>Quizzes échoués : ${stats.quizzesFailed}</p>
+                            <p>Cours consultés : ${stats.coursesConsulted}</p>
+                            <hr>
+                            <p><b>Moyenne : ${moyenne}%</b></p>
+                        </div>
+                    `,
+                            confirmButtonText: "Fermer"
+                        });
+                    });
+
+                    table.appendChild(tr);
+                }
+            });
+        }
+
+        // 🔹 Gérer le changement du filtre
+        document.getElementById("filter").addEventListener("change", (e) => {
+            const filterValue = e.target.value;
+            getUsers(filterValue); // recharge selon le filtre choisi
+        });
+
+        // 🔹 Charger au démarrage
+        getUsers("all"); const usersRef = collection(db, "users");
+
+        onSnapshot(usersRef, async (snapshot) => {
+            const table = document.getElementById("users-table");
+            table.innerHTML = ""; // On vide le tableau avant de recharger
+
+            for (const docSnap of snapshot.docs) {
+                const user = docSnap.data();
+                const nbruser = docSnap.size;
+                const userId = docSnap.id;
+                const avatar = user.name ? user.name.slice(0, 1).toUpperCase() : "?";
+
+                // --- Récupération de la sous-collection stats ---
+                const statsRef = collection(db, "users", userId, "stats");
+                const statsSnap = await getDocs(statsRef);
+
+                let stats = {
+                    ExercicesDownloaded: 0,
+                    coursesConsulted: 0,
+                    quizzesFailed: 0,
+                    quizzesPassed: 0,
+                };
+
+                if (!statsSnap.empty) {
+                    const firstStatsDoc = statsSnap.docs[0].data();
+                    stats = {
+                        ExercicesDownloaded: firstStatsDoc.ExercicesDownloaded || 0,
+                        coursesConsulted: firstStatsDoc.coursesConsulted || 0,
+                        quizzesFailed: firstStatsDoc.quizzesFailed || 0,
+                        quizzesPassed: firstStatsDoc.quizzesPassed || 0,
+                    };
+                }
+
+                const totalQuizzes = stats.quizzesPassed + stats.quizzesFailed;
+                const moyenne = totalQuizzes > 0
+                    ? ((stats.quizzesPassed / totalQuizzes) * 100).toFixed(1)
+                    : 0;
+
+                // --- Création d'une ligne du tableau ---
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                <td>
+                    <div class="user-info">
+                        <div class="avatar">${avatar}</div>
+                        <div>
+                            <div><strong>${user.name || "—"}</strong></div>
+                            <div class="email">${user.email || "—"}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>${user.parcours || "—"}</td>
+                <td>${user.classe || "—"}</td>
+                <td><span class="status ${user.statut || "inactif"}">${user.statut || "inactif"}</span></td>
+                <td>${user.dateInscription ? user.dateInscription.toDate().toString().split("GMT")[0].trim() : "—"}</td>
+                <td>${user.souscription || "—"}</td>
+                <td>${user.referencePayement || "—"}</td>
+                <td style="font-size:14px;line-height:1.5;">
+                    ${stats.quizzesPassed} / ${stats.quizzesFailed} , ${stats.coursesConsulted} , ${stats.ExercicesDownloaded}
+                </td>
+                <td class="actions">
+                    <i class="fa-solid fa-eye" title="voir les statistiques" style="color:blue;cursor:pointer;"></i>
+                    <i class="fa-solid fa-check" title="valider inscription" style="color:green;cursor:pointer;"></i>
+                    <i class="fa-solid fa-hourglass-half" title="en attente verification" style="color:orange;cursor:pointer;"></i>
+                    <i class="fa-solid fa-xmark" title="décliner inscription" style="color:orange;cursor:pointer;"></i>
+                    <i class="fa-solid fa-trash" title="supprimer" style="color:red;cursor:pointer;"></i>
+                </td>
+            `;
+
+                // --- Récupération des icônes ---
+                const validateBtn = tr.querySelector(".fa-check");
+                const declineBtn = tr.querySelector(".fa-xmark");
+                const deleteBtn = tr.querySelector(".fa-trash");
+                const attenteBtn = tr.querySelector(".fa-hourglass-half");
+                const viewBtn = tr.querySelector(".fa-eye");
+                // --- Action : Valider ---
+                validateBtn.addEventListener("click", async () => {
+                    if (confirm(`🔓 Valider l'inscription de ${user.name} ?`)) {
+                        await updateDoc(doc(db, "users", userId), { statut: "valide" });
+                        await updateDoc(doc(db, "users", userId), { message: "votre inscription a été validée , votre payement est verifier, bon etude !" });
+                        alert(`✅ L'utilisateur ${user.name} a été validé , payement verifier.`);
+                    }
+                });
+
+                viewBtn.addEventListener("click", async () => {
+                    swal.fire({
+                        title: "Voir les statistiques de " + user.name,
+                        html: `
+                            <div class="avatar">${avatar}</div>
+                            <div class="user-info">
+                                <div>      
+                                    <div class="stats">
+                                        <p>Exercices téléchargés : ${stats.ExercicesDownloaded}</p>
+                                        <p>Quizzes réussies : ${stats.quizzesPassed}</p>
+                                        <p>Quizzes échouées : ${stats.quizzesFailed}</p>
+                                        <p>Cours consultés : ${stats.coursesConsulted}</p>
+                                    </div>
+                                    <small style="color:#0078d7;">⭐ Moyenne : ${moyenne}%</small>
+                                </div>
+                            </div>
+                        `,
+                        confirmButtonText: "fermer",
+                    });
+                });
+
+                attenteBtn.addEventListener("click", async () => {
+                    if (confirm(`🔓 Attendre l'inscription de ${user.name} ?`)) {
+                        await updateDoc(doc(db, "users", userId), { statut: "enattente" });
+                        await updateDoc(doc(db, "users", userId), { message: "votre inscription a été mise en attente pour une verification du payement." });
+                        alert(`✅ L'utilisateur ${user.name} a été mise en attente pour une verification du payement.`);
+                    }
+                });
+
+                // --- Action : Décliner ---
+                declineBtn.addEventListener("click", async () => {
+                    if (confirm(`🚫 Décliner l'inscription de ${user.name} ?`)) {
+                        await updateDoc(doc(db, "users", userId), { statut: "decliner" });
+                        await updateDoc(doc(db, "users", userId), { message: "votre inscription a été déclinée pour cuase de payement non valide, merci de nous contacter si vous souhaitez nous rejoindre." });
+                        alert(`⚠️ L'inscription de ${user.name} a été déclinée, payement non valider.`);
+                    }
+                });
+
+                // --- Action : Supprimer ---
+                deleteBtn.addEventListener("click", async () => {
+                    if (confirm(`🗑️ Supprimer définitivement ${user.name} ?`)) {
+                        await deleteDoc(doc(db, "users", userId));
+                        alert(`❌ Utilisateur ${user.name} supprimé.`);
+                    }
+                });
+
+                table.appendChild(tr);
+            }
+        });
+
+
+
+        function getQuiz() {
+            const colllectionRef = collection(db, "quiz");
+            const quizcontainer = document.getElementById("quiz-container");
+            onSnapshot(colllectionRef, (snapshot) => {
+                quizcontainer.innerHTML = "";
+                snapshot.forEach((docSnap) => {
+                    const quiz = docSnap.data();
+                    const tr = document.createElement("tr");
+                    const reponses = Array.isArray(quiz.questions)
+                        ? quiz.questions.map(q => q.reponse || q.bonneReponse || "—").join(", ")
+                        : "—";
+                    tr.innerHTML = `
+                        <td>${quiz.titre}</td>
+                        <td>${quiz.parcours}</td>
+                        <td>${quiz.classe}</td>
+                        <td>${quiz.description}</td>
+                        <td>${quiz.difficulte}</td>
+                        <td>${quiz.duree}</td>
+                        <td>${quiz.questions.length}</td>
+                        <td>${reponses.slice(0, 10)}${reponses.length > 10 ? "..." : ""}</td>
+                        <td class="actions">
+                            <i class="play fa-solid fa-play" title="jouer"></i>
+                            <i class="edit fa-solid fa-pen" title="modifier"></i>
+                            <i class="delete fa-solid fa-trash" title="supprimer"></i>
+                        </td>
+                    `;
+                    const play = tr.querySelector(".play");
+                    play.addEventListener("click", () => {
+                        const params = new URLSearchParams({
+                            id: docSnap.id,
+                            titre: quiz.titre,
+                            difficulte: quiz.difficulte,
+                            duree: quiz.duree,
+                            nombreQuestions: quiz.nombreQuestions
+                        });
+                        window.location.href = `adminquizpage.html?${params.toString()}`;
+                    });
+
+                    const edit = tr.querySelector(".edit");
+                    edit.addEventListener("click", () => {
+                        // Construction dynamique du contenu HTML du formulaire
+                        let questionsHTML = "";
+
+                        // On boucle sur toutes les questions du quiz
+                        quiz.questions?.forEach((q, i) => {
+                            const optionsText = q.options ? q.options.join("\n") : "";
+                            questionsHTML += `
+            <div class="question-block" style="margin-bottom: 10px; border: 1px solid #ddd; padding: 10px; border-radius: 8px;">
+                <h4>Question ${i + 1}</h4>
+                <label>Intitulé :</label>
+                <input type="text" id="intitule_${i}" value="${q.intitule || q.question || ""}" class="swal2-input" style="width: 100%;">
+                
+                <label>Options (une par ligne) :</label>
+                <textarea id="options_${i}" class="swal2-textarea" style="width: 100%;">${optionsText}</textarea>
+
+                <label>Bonne réponse :</label>
+                <input type="text" id="bonneReponse_${i}" value="${q.bonneReponse || q.reponse || ""}" class="swal2-input" style="width: 100%;">
+            </div>
+        `;
+                        });
+
+                        // On construit le contenu principal
+                        const htmlContent = `
+        <div class="form-group">
+            <label for="titre">Titre</label>
+            <input type="text" id="titre" class="swal2-input" value="${quiz.titre}">
+        </div>
+
+        <div class="form-group">
+            <label for="parcours">Parcours</label>
+            <select id="parcours" class="swal2-select">
+                <option value="lycee" ${quiz.parcours === "lycee" ? "selected" : ""}>Lycée</option>
+                <option value="college" ${quiz.parcours === "college" ? "selected" : ""}>Collège</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="classe">Classe</label>
+            <select id="classe" class="swal2-select">
+                <option value="secondeA4" ${quiz.classe === "secondeA4" ? "selected" : ""}>Seconde A4</option>
+                <option value="premiereA4" ${quiz.classe === "premiereA4" ? "selected" : ""}>Première A4</option>
+                <option value="terminalA4" ${quiz.classe === "terminalA4" ? "selected" : ""}>Terminal A4</option>
+                <option value="secondeC4" ${quiz.classe === "secondeC4" ? "selected" : ""}>Seconde C4</option>
+                <option value="premiereC4" ${quiz.classe === "premiereC4" ? "selected" : ""}>Première C4</option>
+                <option value="terminalC4" ${quiz.classe === "terminalC4" ? "selected" : ""}>Terminal C4</option>
+                <option value="secondeD" ${quiz.classe === "secondeD" ? "selected" : ""}>Seconde D</option>
+                <option value="premiereD" ${quiz.classe === "premiereD" ? "selected" : ""}>Première D</option>
+                <option value="terminalD" ${quiz.classe === "terminalD" ? "selected" : ""}>Terminal D</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" class="swal2-textarea">${quiz.description || ""}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="difficulte">Difficulté</label>
+            <select id="difficulte" class="swal2-select">
+                <option value="facile" ${quiz.difficulte === "facile" ? "selected" : ""}>Facile</option>
+                <option value="moyenne" ${quiz.difficulte === "moyenne" ? "selected" : ""}>Moyenne</option>
+                <option value="difficile" ${quiz.difficulte === "difficile" ? "selected" : ""}>Difficile</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="duree">Durée (en minutes)</label>
+            <input type="number" id="duree" class="swal2-input" value="${quiz.duree}">
+        </div>
+
+        <hr>
+        <h3>Questions</h3>
+        ${questionsHTML}
+    `;
+
+                        Swal.fire({
+                            title: "Modifier le Quiz",
+                            html: htmlContent,
+                            width: "800px",
+                            confirmButtonText: "💾 Enregistrer",
+                            cancelButtonText: "Annuler",
+                            showCancelButton: true,
+                            focusConfirm: false,
+                            preConfirm: () => {
+                                // Collecte de toutes les données
+                                const updatedQuiz = {
+                                    titre: document.getElementById("titre").value,
+                                    parcours: document.getElementById("parcours").value,
+                                    classe: document.getElementById("classe").value,
+                                    description: document.getElementById("description").value,
+                                    difficulte: document.getElementById("difficulte").value,
+                                    duree: document.getElementById("duree").value,
+                                    questions: []
+                                };
+
+                                // Récupérer les nouvelles questions
+                                quiz.questions?.forEach((_, i) => {
+                                    updatedQuiz.questions.push({
+                                        intitule: document.getElementById(`intitule_${i}`).value,
+                                        options: document.getElementById(`options_${i}`).value.split("\n").map(o => o.trim()).filter(o => o),
+                                        bonneReponse: document.getElementById(`bonneReponse_${i}`).value
+                                    });
+                                });
+
+                                return updatedQuiz;
+                            }
+                        }).then(async (result) => {
+                            if (result.isConfirmed) {
+                                try {
+                                    await updateDoc(doc(db, "Quiz", docSnap.id), result.value);
+                                    Swal.fire("✅ Succès", "Le quiz a été mis à jour avec succès !", "success");
+                                } catch (err) {
+                                    console.error(err);
+                                    Swal.fire("❌ Erreur", "Impossible de mettre à jour le quiz.", "error");
+                                }
+                            }
+                        });
+                    });
+
+                    const Delete = tr.querySelector(".delete");
+                    Delete.addEventListener("click", async (e) => {
+                        e.stopPropagation();
+
+                        const confirmation = await Swal.fire({
+                            title: "Supprimer ce quiz ?",
+                            text: "Cette action est irréversible. Es-tu sûr de vouloir continuer ?",
+                            icon: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#e74c3c",
+                            cancelButtonColor: "#3085d6",
+                            confirmButtonText: "Oui, supprimer",
+                            cancelButtonText: "Annuler"
+                        });
+
+                        if (!confirmation.isConfirmed) return;
+
+                        const user = auth.currentUser;
+                        try {
+                            // 🧹 Suppression du quiz
+                            await deleteDoc(doc(db, "Quiz", docSnap.id));
+
+                            // ✅ Mise à jour des stats utilisateur (optionnel)
+                            if (user) {
+                                const StatsDocRef = collection(db, "users", user.uid, "stats");
+                                const statsSnap = await getDocs(StatsDocRef);
+                                if (!statsSnap.empty) {
+                                    const firstDoc = statsSnap.docs[0];
+                                    await updateDoc(firstDoc.ref, {
+                                        quizzesFailed: increment(1),
+                                    });
+                                }
+                            }
+
+                            // 🔔 Notification de succès
+                            Swal.fire({
+                                icon: "success",
+                                title: "Supprimé !",
+                                text: "Le quiz a été supprimé avec succès.",
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+
+                            // 🌀 Rafraîchir le tableau après suppression
+                            tr.remove();
+
+                        } catch (error) {
+                            console.error("Erreur lors de la suppression :", error);
+                            Swal.fire({
+                                icon: "error",
+                                title: "Erreur",
+                                text: "Une erreur est survenue lors de la suppression du quiz.",
+                            });
+                        }
+                    });
+
+
+                    quizcontainer.appendChild(tr);
+                });
+            });
+        }
+
+
+        async function updateDashboardStats() {
+            // Références des collections Firestore
+            const usersRef = collection(db, "users");
+            const quizRef = collection(db, "quiz");
+
+            // 🧍‍♂️ Total utilisateurs + inscriptions en attente / validées
+            onSnapshot(usersRef, (snapshot) => {
+                let totalUsers = 0;
+                let enAttente = 0;
+                let valides = 0;
+                let decliner = 0;
+
+                snapshot.forEach((docSnap) => {
+                    totalUsers++;
+                    const user = docSnap.data();
+                    if (user.statut === "enattente" || user.statut === "en attente") enAttente++;
+                    if (user.statut === "valide" || user.statut === "validé") valides++;
+                    if (user.statut === "decliner") decliner++;
+                });
+
+                document.getElementById("usersSignups").textContent = totalUsers;
+                document.getElementById("userInscriptionsWaiting").textContent = enAttente;
+                document.getElementById("userInscriptionsValided").textContent = valides;
+                document.getElementById("userInscriptionsDecliner").textContent = decliner;
+            });
+
+            // 🏆 Quiz disponibles
+            onSnapshot(quizRef, (snapshot) => {
+                document.getElementById("allQuiz").textContent = snapshot.size;
+            });
+        }
+
+
+
+
+
+
+
+
+
+
+
+        getQuiz();
+        getUsers("all");
+        afficherAdminNotifs();
+        updateDashboardStats();
+        getcoursenfonctiondeclasse();
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="quizpage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+    <title>My School | Quiz</title>
+</head>
+
+<body>
+    <header>
+        <h1>Quiz</h1>
+        <p>Teste tes connaissances avec nos quiz amusants et interactifs et boost ton niveau !</p>
+    </header>
+
+    <section>
+        <div class="quiz_container">
+            <div class="progression_and_topContent">
+                <div class="info">
+                    <i>📖</i>
+                    <div class="quiz_title_and_nbrquestions">
+                        <h1 id="titre">Chargement...</h1>
+                        <p>Question <span id="currentQuestion">1</span> sur <span id="nombreQuestions">10</span></p>
+                    </div>
+                </div>
+
+                <div class="top_right_part">
+                    <div class="timer">
+                        <i class="fa-solid fa-clock"></i>
+                        <div class="decompte" id="decompte">Chargement...</div>
+                    </div>
+                    <i class="fas fa-cancel" id="cancelQuiz"></i>
+                </div>
+            </div>
+
+
+            <div class="quiz">
+                <div class="top">
+                    <p id="difficulte">chargement...</p>
+                </div>
+                <div class="question">
+                    <h2 id="intitule">Chargement...</h2>
+                    <div class="answers" id="options">
+
+                    </div>
+                </div>
+
+                <div class="naviguation" id="naviguation">
+                    <button id="precedent"><i class="fa-solid fa-chevron-left"></i> Precedent</button>
+                    <button id="suivant"> Suivant <i class="fa-solid fa-chevron-right"></i> </button>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+    </section>
+
+
+    <script type="module">
+        import {
+            getAuth,
+            onAuthStateChanged,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            onSnapshot,
+            addDoc,
+            getDoc,
+            doc,
+        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
+            authDomain: "myscho-l.firebaseapp.com",
+            projectId: "myscho-l",
+            storageBucket: "myscho-l.firebasestorage.app",
+            messagingSenderId: "902542961416",
+            appId: "1:902542961416:web:4ee2354e8997ed4ee79abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+
+        // 🔹 Récup params de l’URL
+        const params = new URLSearchParams(window.location.search);
+        const idQuiz = params.get("id");
+
+        // 🔹 Sélecteurs
+        const titreEl = document.getElementById("titre");
+        const difficulteEl = document.getElementById("difficulte");
+        const dureeEl = document.getElementById("decompte");
+        const nombreQuestionsEl = document.getElementById("nombreQuestions");
+        const currentQuestionEl = document.getElementById("currentQuestion");
+        const intituleEl = document.getElementById("intitule");
+        const optionsEl = document.getElementById("options");
+        const progressionBar = document.getElementById("progressionBar");
+        const quizContainer = document.querySelector(".quiz_container");
+
+        let quizData = null;
+        let currentIndex = 0;
+        let score = 0;
+
+        // 🔹 Charger quiz depuis Firestore
+        async function chargerQuiz() {
+            if (!idQuiz) {
+                titreEl.textContent = "Quiz introuvable";
+                return;
+            }
+
+            const docRef = doc(db, "quiz", idQuiz);
+            const docSnap = await getDoc(docRef);
+
+            if (!docSnap.exists()) {
+                titreEl.textContent = "Quiz introuvable";
+                return;
+            }
+
+            quizData = docSnap.data();
+
+            // Affichage des infos
+            titreEl.textContent = quizData.titre;
+            difficulteEl.textContent = quizData.difficulte;
+            nombreQuestionsEl.textContent = quizData.questions.length;
+            lancerTimer(quizData.duree * 60);
+
+            afficherQuestion();
+        }
+
+        // 🔹 Afficher une question
+        function afficherQuestion() {
+            const q = quizData.questions[currentIndex];
+            currentQuestionEl.textContent = currentIndex + 1;
+            intituleEl.textContent = q.intitule || q.question;
+
+            // Affichage des options
+            optionsEl.innerHTML = "";
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.classList.add("option-btn");
+                btn.textContent = opt;
+                btn.onclick = () => verifierReponse(opt, q.bonneReponse || q.reponse);
+                optionsEl.appendChild(btn);
+            });
+
+            // Progression
+        }
+
+        // 🔹 Vérifier la réponse
+        function verifierReponse(opt, bonneReponse) {
+            if (opt === bonneReponse) {
+                score++;
+                swal.fire({
+                    icon: "success",
+                    showConfirmButton: false,
+                    html: "<p>Bonne réponse !</p>",
+                    timer: 1800
+                });
+                suivant();
+            } else {
+                swal.fire({
+                    icon: "error",
+                    html: "<p>La bonne réponse était : <b>" + bonneReponse + "</b></p>",
+                    showConfirmButton: false,
+                    timer: 1800
+                });
+                suivant();
+            }
+        }
+
+
+        function suivant() {
+            if (currentIndex < quizData.questions.length - 1) {
+                currentIndex++;
+                afficherQuestion();
+            } else {
+                // Quiz terminé, afficher score
+                afficherScoreFinal();
+            }
+        }
+
+        function precedent() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                afficherQuestion();
+            }
+        }
+
+        document.getElementById("precedent").onclick = precedent;
+        document.getElementById("suivant").onclick = suivant;
+        // 🔹 Afficher score final
+        function afficherScoreFinal() {
+            swal.fire({
+                html: `
+                    <div class="quizend">
+                            <div class="top">
+                                <i class="fa-solid fa-trophy"></i>
+                                <p>Tu as terminer le quiz</p>
+                            </div>
+                            <div class="scores">
+                                <div class="pourcentage">
+                                    <h1>${score * 100 / quizData.questions.length}%</h1>
+                                    <p>Pourcentage</p> 
+                                </div>
+                                <div class="questionsReussis">
+                                    <h1 class="questionsReussis">
+                                        ${score} / ${quizData.questions.length}
+                                    </h1>
+                                    <p>Bonnes réponses</p>
+                                </div>
+                            </div>
+                    </div>
+                `,
+                allowEscapeKey: false,
+                showConfirmButton: true,
+                confirmButtonText: "Fermer",
+            })
+
+        }
+
+        // 🔹 Timer
+        function lancerTimer(seconds) {
+            let tempsRestant = seconds;
+            function majTimer() {
+                const min = Math.floor(tempsRestant / 60);
+                const sec = tempsRestant % 60;
+                dureeEl.textContent = `${min}:${sec.toString().padStart(2, "0")}`;
+
+                if (tempsRestant <= 0) {
+                    clearInterval(interval);
+                    alert("⏰ Temps écoulé !");
+                    afficherScoreFinal();
+                }
+                tempsRestant--;
+            }
+            majTimer();
+            const interval = setInterval(majTimer, 1000);
+        }
+
+        // 🔹 Lancer
+        chargerQuiz();
+
+    </script>
+</body>
+
+</html>

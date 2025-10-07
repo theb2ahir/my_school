@@ -243,6 +243,21 @@ nav p {
     border-radius: 10px;
 }
 
+#support {
+    padding: 14px;
+    margin-left: 0.2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: end;
+    gap: 0.5rem;
+    cursor: pointer;
+    border-radius: 10px;
+    & i {
+        color: blue;
+    }
+}
+
 #logout:hover {
     background-color: rgb(228, 222, 222);
 }

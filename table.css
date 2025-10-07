@@ -1,0 +1,241 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 2rem;
+    border-radius: 10px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+}
+
+thead {
+    background-color: #2c85de23;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 16px;
+}
+
+tbody tr {
+    border-top: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: #f9fafc;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.email {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* Statut couleurs */
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.status.valide {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status.enattente {
+    background-color: #fef9c3;
+    color: #a16207;
+}
+
+.status.decliner {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.actions i {
+    margin-right: 10px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.actions i.fa-eye {
+    color: #d47241;
+}
+
+.actions i.fa-pen {
+    color: #1647a3;
+}
+
+.actions i.fa-check {
+    color: #00e755;
+}
+
+.actions i.fa-play {
+    color: #00e755;
+}
+
+.actions i.fa-xmark {
+    color: #be3b3b;
+}
+
+.actions i.fa-trash {
+    color: #ef4444;
+}
+
+.actions i:hover {
+    opacity: 0.7;
+}
+
+/* === Style général du popup SweetAlert === */
+.swal2-popup {
+    font-family: "Poppins", sans-serif !important;
+    border-radius: 14px !important;
+    padding: 20px !important;
+    background: #f9fafc !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    color: #333 !important;
+}
+
+/* Titre principal */
+.swal2-title {
+    font-size: 1.6rem !important;
+    font-weight: 600 !important;
+    color: #2a2a2a !important;
+    margin-bottom: 10px !important;
+}
+
+/* === Groupes de champs === */
+.form-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #444;
+}
+.swal2-input,
+.swal2-textarea,
+.swal2-select {
+    width: 90% !important;
+    border-radius: 8px !important;
+    border: 1px solid #ccc !important;
+    padding: 10px 12px !important;
+    font-size: 0.95rem !important;
+    transition: 0.2s ease;
+    background: #fff;
+}
+
+.swal2-input:focus,
+.swal2-textarea:focus,
+.swal2-select:focus {
+    border-color: #4CAF50 !important;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2) !important;
+    outline: none !important;
+}
+
+/* === Section des questions === */
+.question-block {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.question-block:hover {
+    border-color: #4CAF50;
+    background: #f5fff6;
+}
+
+.question-block h4 {
+    margin: 0 0 10px;
+    color: #4CAF50;
+    font-size: 1.1rem;
+}
+
+/* === Boutons SweetAlert === */
+.swal2-confirm {
+    background: linear-gradient(135deg, #4CAF50, #2e7d32) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.swal2-cancel {
+    background: #f1f1f1 !important;
+    color: #333 !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+}
+
+.swal2-cancel:hover {
+    background: #ddd !important;
+}
+
+/* === Zone de texte === */
+.swal2-textarea {
+    min-height: 80px !important;
+    resize: vertical !important;
+}
+
+/* === Scroll interne si beaucoup de questions === */
+.swal2-html-container {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Barre de défilement stylée */
+.swal2-html-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.swal2-html-container::-webkit-scrollbar-thumb {
+    background-color: rgba(76, 175, 80, 0.6);
+    border-radius: 4px;
+}

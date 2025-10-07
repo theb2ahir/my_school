@@ -177,6 +177,12 @@
                     text : "Nouveau Quiz portant sur " + titre ,
                     classe : classe,
                 });
+                await addDoc(collection(db, "adminNotifs"), {
+                    titre: "Nouveau Quiz publier",
+                    info: `amdin`,
+                    icon: "fa-solid fa-trophy",
+                    date: new Date(),
+                });
                 alert("Quiz ajouté avec succès !");
                 form.reset();
                 questionsContainer.innerHTML = ""; // reset questions

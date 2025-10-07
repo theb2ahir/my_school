@@ -144,8 +144,10 @@
                                         referencePayement: ref
                                     });
 
-                                    Swal.fire("✅ Succès", "Vous êtes maintenant souscrit au " + plan, "success")
-                                        .then(() => window.location.replace("HomePage.html"));
+                                    Swal.fire("✅ Succès", "Vous êtes maintenant souscrit au " + plan + " et votre paiement est en cours de verification , merci de patienter.", "success")
+
+                                    chechPayment(user.uid);
+
                                 }
                             });
                         });
@@ -158,6 +160,31 @@
             }
 
         });
+        async function chechPayment(userId) {
+            const userRef = doc(db, "users", userId);
+            const docSnap = await getDoc(userRef);
+
+            if (!docSnap.exists()) {
+                Swal.fire("⚠️ Erreur", "Utilisateur introuvable.", "error");
+                return;
+            }
+
+            const statut = docSnap.data().statut;
+
+            if (statut === "valide") {
+                Swal.fire("✅ Succès", "Votre paiement est validé, merci pour votre patience.", "success")
+                window.location.replace("HomePage.html");
+            } else if (statut === "decliner") {
+                Swal.fire("⚠️ Erreur", "Votre paiement a été refusé, merci de nous contacter si vous souhaitez nous rejoindre.", "error").then(() => window.location.replace("acceuil.html"));
+            } else if (statut === "enattente") {
+                // On reste sur subscriptionPage, éventuellement afficher un message
+                Swal.fire("⌛ En attente", "Votre paiement est en attente de validation.", "info");
+                // pas de redirection
+            } else {
+                Swal.fire("⚠️ Erreur", "Statut inconnu.", "error");
+            }
+        }
+
     </script>
 
 </body>

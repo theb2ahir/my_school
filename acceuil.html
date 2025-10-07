@@ -433,6 +433,7 @@
                         parcours: parcours || "",
                         classe: classe || "",
                         souscription: "",
+                        statut:"non defini",
                         dateInscription: new Date(),
                     });
 
@@ -442,6 +443,13 @@
                         quizzesFailed: 0,
                         ExercicesDownloaded: 0,
                         average: 0,
+                    });
+
+                    await addDoc(collection(db, "adminNotifs"), {
+                        titre: "Nouvel utilisateur inscrit",
+                        info: `${name} , ${classe}`,
+                        icon: "fa-solid fa-user-group",
+                        date: new Date(),
                     });
 
                     // Ajoute les données à la base de données

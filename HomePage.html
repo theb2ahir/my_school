@@ -389,9 +389,25 @@
                     const email = data.email;
                     const phone = data.phone;
                     const classe = data.classe;
+                    const statut = data.statut;
                     const parcours = data.parcours;
                     const souscription = data.souscription;
                     const initial = name.charAt(0);
+
+                    if (statut === "decliner") {
+                        Swal.fire("⚠️ Erreur", "Votre paiement a été refusé, merci de vous reinscrire et bien faire votre paiement.", "error")
+                            .then(() => window.location.replace("acceuil.html"));
+                    } else if (statut === "enattente") {
+                        Swal.fire({
+                            title: "⌛ Paiement en attente",
+                            text: "Votre paiement est en attente de validation. Vous ne pouvez pas fermer cette fenêtre tant que le statut n'a pas changé , recharger la page a interval de temps regulier.",
+                            icon: "info",
+                            allowOutsideClick: false,
+                            allowEscapeKey: false,
+                            allowEnterKey: false,
+                            showConfirmButton: false
+                        });
+                    }
 
                     document.getElementById("nameInitialSpace").innerText = initial;
                     document.getElementById("nameSpace").innerText = name;

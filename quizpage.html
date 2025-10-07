@@ -212,7 +212,10 @@
         document.getElementById("precedent").onclick = precedent;
         document.getElementById("suivant").onclick = suivant;
         // 🔹 Afficher score final
-        function afficherScoreFinal() {
+        async function afficherScoreFinal() {
+            const user = auth.currentUser;
+            const userRef = doc(db, "users", user.uid);
+            const userSnap = await getDoc(userRef);
             swal.fire({
                 html: `
                     <div class="quizend">
@@ -264,6 +267,12 @@
                         titre: quizData.titre,
                         score: score,
                         nbrQuestions : quizData.questions.length,
+                    });
+                    await addDoc(collection(db, "adminNotifs"), {
+                        titre: "Quiz terminé",
+                        info: `${userSnap.data().name},  ${userSnap.data().classe}`,
+                        icon: "fa-solid fa-trophy",
+                        date: new Date(),
                     });
                     console.log("RecentQuiz added successfully");
                     window.location.href = "HomePage.html";
