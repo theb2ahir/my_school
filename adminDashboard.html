@@ -114,7 +114,22 @@
                     </div>
                 </div>
 
+                <div class="admin-chat">
+                    <div class="users-list">
+                        <h3>Utilisateurs</h3>
+                        <ul id="users"></ul>
+                    </div>
+
+                    <div class="chat-window">
+                        <div class="messages" id="adminMessages"></div>
+                        <div class="send-box">
+                            <input type="text" id="adminMessageInput" placeholder="Écrire une réponse...">
+                            <button id="sendAdminMessage">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
             </div>
+
         </div>
 
     </section>
@@ -314,6 +329,7 @@
         } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
         import {
             getFirestore,
+            orderBy,
             collection,
             getDocs,
             onSnapshot,
@@ -1171,6 +1187,76 @@
         }
 
 
+        let selectedUser = null;
+
+        // 1. Récupérer tous les utilisateurs
+        async function loadUsers() {
+            const usersList = document.getElementById("users");
+            usersList.innerHTML = "";
+
+            const usersRef = collection(db, "users");
+            const snapshot = await getDocs(usersRef);
+
+            snapshot.forEach(userDoc => {
+                const li = document.createElement("li");
+                li.innerText = userDoc.data().name; // tu peux afficher email ou username si stocké
+                li.onclick = () => openChat(userDoc.id);
+                usersList.appendChild(li);
+            });
+        }
+
+        // 2. Ouvrir discussion avec un utilisateur
+        function openChat(uid) {
+            selectedUser = uid;
+            const messagesDiv = document.getElementById("adminMessages");
+            messagesDiv.innerHTML = "";
+
+            const q = query(
+                collection(db, "users", uid, "messages"),
+                orderBy("timestamp", "asc")
+            );
+
+            onSnapshot(q, (snapshot) => {
+                messagesDiv.innerHTML = "";
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const msgDiv = document.createElement("div");
+                    msgDiv.classList.add("message");
+
+                    if (data.sender && data.sender.includes("@")) {
+                        msgDiv.classList.add("user");
+                    } else {
+                        msgDiv.classList.add("admin");
+                    }
+
+                    msgDiv.innerText = data.text;
+                    messagesDiv.appendChild(msgDiv);
+                });
+
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            });
+        }
+
+        // 3. Envoyer un message en tant qu’admin
+        document.getElementById("sendAdminMessage").addEventListener("click", sendAdminMessage);
+
+        async function sendAdminMessage() {
+            const input = document.getElementById("adminMessageInput");
+            const text = input.value.trim();
+            if (!text || !selectedUser) return;
+
+            await addDoc(collection(db, "users", selectedUser, "messages"), {
+                text: text,
+                sender: "ADMIN",
+                timestamp: new Date()
+            });
+
+            input.value = "";
+        }
+
+        // Charger la liste des utilisateurs au démarrage
+        loadUsers();
+
 
 
 
@@ -1185,18 +1271,6 @@
         afficherAdminNotifs();
         updateDashboardStats();
         getcoursenfonctiondeclasse();
-
-
-
-
-
-
-
-
-
-
-
-
 
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>

@@ -107,11 +107,31 @@
                     <div id="globalNotifs">
                     </div>
                 </div>
+
+                <div class="support_client" id="support_client">
+                    <div class="support_client_top">
+                        <div class="user">
+                            <div class="avatar" id="support_client_avatar">
+
+                            </div>
+                            <p>Messagerie</p>
+                        </div>
+                        <div class="actions">
+                            <i class="fa fa-ellipsis" aria-hidden="true"></i>
+                            <i class="fa-solid fa-angle-up" id="support_client_up"></i>
+                        </div>
+                    </div>
+                    <div class="messages" id="support_client_messages">
+                    </div>
+                    <div class="support_client_bottom_actions" id="support_client_bottom_actions">
+                        <input type="text" placeholder="Votre message....." id="message">
+                        <i class="fa-solid fa-paper-plane" id="support_client_send"></i>
+                    </div>
+                </div>
+
+
+
             </div>
-
-
-
-        </div>
     </section>
 
     <section id="mescours">
@@ -340,14 +360,21 @@
 
 
     <script type="module">
+        // --- Firebase App ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+
+        // --- Firebase Auth ---
         import {
             getAuth,
-            signOut,
             onAuthStateChanged,
+            signOut,
             updateProfile,
             createUserWithEmailAndPassword,
-        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js";
+
+        // --- Firestore ---
         import {
+            orderBy,
             getFirestore,
             collection,
             getDocs,
@@ -359,9 +386,11 @@
             addDoc,
             doc,
             setDoc,
-        } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
-        import { updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore.js";
+            updateDoc,
+            increment,
+        } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+
+
 
         const firebaseConfig = {
             apiKey: "AIzaSyBNJz4wo8GcVNVZkp_HWWCIq9__QVx2wrM",
@@ -376,6 +405,12 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        let currentUser = null;
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+        });
 
         onAuthStateChanged(auth, async (user) => {
             document.getElementById("loader").style.display = "flex";
@@ -410,6 +445,7 @@
                     }
 
                     document.getElementById("nameInitialSpace").innerText = initial;
+                    document.getElementById("support_client_avatar").innerText = initial;
                     document.getElementById("nameSpace").innerText = name;
                     document.getElementById("nameSpace2").innerText = name;
                     document.getElementById("classeSpace").innerText = classe;
@@ -880,14 +916,96 @@
         });
 
 
-    </script>
+        document.getElementById("support_client_send").addEventListener("click", () => sendMessage());
+        document.getElementById("message").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
 
-    <script>
+        async function sendMessage() {
+            const input = document.getElementById("message");
+            const text = input.value.trim();
+            if (text === "") return;
+            try {
+                await addDoc(collection(db, "users", currentUser.uid, "messages"), {
+                    text: text,
+                    sender: currentUser.email || "Utilisateur",
+                    timestamp: new Date()
+                });
+
+                input.value = "";
+            } catch (error) {
+                console.error("Erreur envoi message :", error);
+            }
+        }
+
+
+        function listenMessages() {
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    const q = query(
+                        collection(db, "users", user.uid, "messages"),
+                        orderBy("timestamp", "asc")
+                    );
+
+                    const messagesDiv = document.getElementById("support_client_messages");
+                    messagesDiv.innerHTML = "";
+
+                    onSnapshot(q, (snapshot) => {
+                        messagesDiv.innerHTML = ""; // nettoyer avant réaffichage
+                        snapshot.forEach((doc) => {
+                            const data = doc.data();
+                            const msgDiv = document.createElement("div");
+                            msgDiv.classList.add("message");
+
+                            if (data.sender === (user?.email || "Utilisateur")) {
+                                msgDiv.classList.add("user");
+                            } else {
+                                msgDiv.classList.add("bot");
+                            }
+
+                            msgDiv.innerText = data.text;
+                            messagesDiv.appendChild(msgDiv);
+                        });
+
+                        // scroll en bas
+                        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                    });
+                }
+            });
+        }
+
+        listenMessages();   
+
+
+
+
+    </script>
+    <script type="module">
         const menu = document.getElementById("menu");
         const section1 = document.getElementById("Dashboard");
         const section2 = document.getElementById("mescours");
         const section3 = document.getElementById("quiz");
         const section4 = document.getElementById("settings");
+
+        const button = document.getElementById("support_client_up");
+        const messageDiv = document.getElementById("support_client_messages");
+        const bottomMessageAction = document.getElementById("support_client_bottom_actions");
+
+        button.addEventListener("click", () => {
+            // toggle active
+            messageDiv.classList.toggle("active");
+            bottomMessageAction.classList.toggle("active");
+
+            // toggle icône
+            if (messageDiv.classList.contains("active")) {
+                button.classList.remove("fa-angle-up");
+                button.classList.add("fa-angle-down");
+            } else {
+                button.classList.add("fa-angle-up");
+                button.classList.remove("fa-angle-down");
+            }
+        });
+
 
         menu.addEventListener("click", () => {
             const aside = document.getElementById("aside");
@@ -923,16 +1041,6 @@
             }
         }); 
     </script>
-
-
-
-
-
-
-
-
-
-
     <script type="module" src="courses.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
