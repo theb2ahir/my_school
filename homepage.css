@@ -1532,6 +1532,18 @@ input:checked+.slider:before {
 
 
 @media screen and (max-width: 900px) {
+
+    .support_client {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: start;
+        padding: 15px;
+        border-radius: 13px;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.158);
+        width: 93%;
+    }
+
     header .leftpart .salutation {
         display: none;
     }
