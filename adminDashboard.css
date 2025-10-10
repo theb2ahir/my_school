@@ -877,6 +877,15 @@ section {
         justify-content: start;
         gap: 0.5rem;
         width: 100%;
+
+        & select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #222;
+        }
     }
 
     & label {
@@ -894,3 +903,4 @@ section {
         color: #222;
     }
 }
+

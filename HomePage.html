@@ -94,7 +94,10 @@
 
         <div class="bottom">
             <div class="bottom_left_container">
-                <h1 class="title">Mes cours recemment ouverts</h1>
+                <h1 class="title"
+                    style="font-size: 1.5rem ;display: flex;flex-direction: row;align-items: center;justify-content: space-between;">
+                    Mes cours recemment ouverts <i class="fas fa-trash-alt" title="Vider" id="clearRecentCourses"
+                        style="font-size: 1.2rem; color: red; cursor: pointer;"></i></h1>
                 <div class="bottom_left_content" id="bottom_left_content">
                     <!-- les cours recemment consulte safficheront ici -->
                 </div>
@@ -117,7 +120,6 @@
                             <p>Support client</p>
                         </div>
                         <div class="actions">
-                            <i class="fa fa-ellipsis" aria-hidden="true"></i>
                             <i class="fa-solid fa-angle-up" id="support_client_up"></i>
                         </div>
                     </div>
@@ -510,7 +512,6 @@
                             <div class="bottom_left_item">
                                 <div class="top">
                                     <p class="icon">📚</p>
-                                    <p class="icon2">▶</p>
                                 </div>
                                 <h2>${recentCoursesData.name}</h2>
                                 <p>Il y a ${recentCoursesData.nbrchapitre} chapitres</p>
@@ -706,8 +707,27 @@
                 }
             });
         }
+        function clearRecentCourses() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const RecentCoursesDocRef = collection(db, "users", user.uid, "RecentCourses");
+                    if (confirm("Voulez-vous vraiment vider la liste des cours récents ?")) {
+                        try {
+                            const recentscoursdocs = await getDocs(RecentCoursesDocRef);
+                            const deletedocpromise = recentscoursdocs.docs.map(docsnap => deleteDoc(doc(db, "users", user.uid, "RecentCourses", docsnap.id)));
+                            await Promise.all(deletedocpromise);
+                            console.log("Tous les cours recents ont été supprimés");
+                            alert("Tous les cours recents ont été supprimés");
+                        } catch (error) {
+                            console.error("Erreur lors de la suppression des cours récents :", error);
+                        }
+                    }
+                }
+            });
+        }
 
         document.getElementById("clearRecentQuiz").addEventListener("click", clearRecentQuiz);
+        document.getElementById("clearRecentCourses").addEventListener("click", clearRecentCourses);
         function AfficherGlobalNotifs() {
             onAuthStateChanged(auth, async (user) => {
                 if (user) {
@@ -974,7 +994,7 @@
             });
         }
 
-        listenMessages();   
+        listenMessages();
 
 
 

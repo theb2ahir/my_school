@@ -106,10 +106,8 @@
                 <div class="actionsRapides">
                     <h1>Actions rapides</h1>
                     <div class="actions">
-                        <p class="createuser">Creer un utilisateur</p>
-                        <p class="createcours">Creer un cours</p>
                         <p class="createquiz" onclick="window.location.href='addQuiz.html'">Creer un quiz</p>
-                        <p class="sendnotification">Envoyer une notification</p>
+                        <p class="sendnotification" id="sendGlobalNotif">Envoyer une notification</p>
                         <p class="generatereport">Générer un rapport</p>
                     </div>
                 </div>
@@ -1254,9 +1252,56 @@
             input.value = "";
         }
 
-        // Charger la liste des utilisateurs au démarrage
-        loadUsers();
-
+        async function sendGlobalNotif() {
+            swal.fire({
+                title: "Envoyer une notification",
+                html: `
+            <div id="editForm">
+                <div class="form-group">
+                    <label for="classe">Classe</label>
+                    <select id="classe" required>
+                        <option value="sixieme">Sixième</option>
+                        <option value="cinquieme">Cinquième</option>
+                        <option value="quatrieme">Quatrième</option>
+                        <option value="troisieme">Troisième</option>
+                        <option value="secondeA4">SecondeA4</option>
+                        <option value="secondeCD">SecondeCD</option>
+                        <option value="premiereA4">PremièreA4</option>
+                        <option value="premiereC4">PremièreC4</option>
+                        <option value="premiereD">PremièreD</option>
+                        <option value="terminalA4">TerminaleA4</option>
+                        <option value="terminalC4">TerminaleC4</option>
+                        <option value="terminalD">TerminaleD</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="titre">Texte</label>
+                    <input type="text" id="text" class="swal2-input" placeholder="Entrer votre texte" required>
+                </div>
+            </div>
+            `,
+                showCancelButton: true,
+                confirmButtonText: "Envoyer",
+                cancelButtonText: "Annuler",
+                preConfirm: () => {
+                    const notif = {
+                        classe: document.getElementById("classe").value,
+                        text: document.getElementById("text").value,
+                    };
+                    return notif;
+                }
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        await addDoc(collection(db, "GlobalNotifs"), result.value);
+                        Swal.fire("✅ Succès", "La notification a été envoyée avec succès !", "success");
+                    } catch (err) {
+                        console.error(err);
+                        Swal.fire("❌ Erreur", "Impossible d'envoyer la notification.", "error");
+                    }
+                }
+            });
+        }
 
 
 
@@ -1267,10 +1312,13 @@
 
 
         getQuiz();
+        loadUsers();
         getUsers("all");
         afficherAdminNotifs();
         updateDashboardStats();
         getcoursenfonctiondeclasse();
+
+        document.getElementById("sendGlobalNotif").addEventListener("click", sendGlobalNotif);
 
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
